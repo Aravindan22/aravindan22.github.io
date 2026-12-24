@@ -1,376 +1,1354 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aravindan Natesan — AI Engineer &amp; Associate Lead</title>
+  <meta name="description" content="AI Engineer and Associate Lead with 5.5+ years of experience building high-throughput Python/AWS enterprise SaaS systems, including ~2 years shipping production agentic AI workflows, MCP servers, and hybrid RAG pipelines.">
+  <meta name="author" content="Aravindan Natesan">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Aravindan Natesan — AI Engineer &amp; Associate Lead">
+  <meta property="og:description" content="Agentic AI · MCP &amp; RAG Systems · Python Engineering. 5.5+ yrs Python/AWS enterprise SaaS, ~2 yrs production Agentic AI, MCP servers, and hybrid RAG.">
+  <meta property="og:url" content="https://aravindan22.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Aravindan Natesan — AI Engineer &amp; Associate Lead">
+  <meta name="twitter:description" content="Agentic AI · MCP &amp; RAG Systems · Python Engineering">
 
-<title>Aravindan Natesan | Software Engineer</title>
+  <!-- Fonts with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 
-<style>
+  <!-- Structured Data for Recruiters / Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aravindan Natesan",
+    "jobTitle": "Associate Lead – AI & Backend Engineering",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Hexnode (Mitsogo Technologies Pvt Ltd)"
+    },
+    "email": "mailto:aravindan.work@outlook.com",
+    "telephone": "+91 9080767325",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN"
+    },
+    "url": "https://aravindan22.github.io/",
+    "sameAs": [
+      "https://linkedin.com/in/aravindan-natesan",
+      "https://github.com/Aravindan22"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Sona College of Technology"
+    }
+  }
+  </script>
 
-:root{
---bg:#000000;
---card:#0b0b0b;
---text:#ffffff;
---muted:#9ca3af;
---accent:#22c55e;
---highlight:#ff9;
-}
-*{
-box-sizing:border-box;
-}
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #f0f4f8;
+      --accent: #1e3a5f;
+      --accent-2: #2b6cb0;
+      --accent-soft: #e6eff8;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #55657a;
+      --border: #d9e2ec;
+      --border-strong: #cbd5e1;
+      --badge-bg: #eef4fa;
+      --badge-text: #1e3a5f;
+      --success: #0f766e;
+      --success-soft: #e6f4f1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(30, 58, 95, 0.07);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --max-w: 1040px;
+    }
 
-html,body{
-margin:0;
-min-height:100%;
-font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-subtle: #16223a;
+      --accent: #7cb3f0;
+      --accent-2: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --badge-bg: rgba(96, 165, 250, 0.12);
+      --badge-text: #bfdbfe;
+      --success: #5eead4;
+      --success-soft: rgba(45, 212, 191, 0.12);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
 
-background:
-radial-gradient(circle at center, #064e3b 0%, #02110a 45%, #000000 100%);
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-background-repeat:no-repeat;
-background-size:cover;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
 
-color:var(--text);
-line-height:1.6;
-animation:fadeIn .8s ease;
-}
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
 
-@keyframes fadeIn{
-from{opacity:0}
-to{opacity:1}
-}
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
 
-.container{
-max-width:900px;
-margin:auto;
-padding:3rem 1.25rem;
-}
+    a:hover {
+      text-decoration: underline;
+    }
 
-header{
-margin-bottom:2.5rem;
-}
+    code, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
 
-header h1{
-font-size:2.3rem;
-margin:0;
-letter-spacing:.5px;
-}
+    /* Sticky Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 248, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-header h2{
-font-size:1.15rem;
-color:var(--accent);
-margin:.4rem 0 1rem 0;
-}
+    [data-theme="dark"] .topbar {
+      background: rgba(11, 17, 32, 0.88);
+    }
 
-.contact{
-display:flex;
-flex-wrap:wrap;
-gap:1rem;
-font-size:.95rem;
-color:var(--muted);
-align-items:center;
-}
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-.contact a{
-color:var(--muted);
-text-decoration:none;
-transition:.2s;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
 
-.contact a:hover{
-color:var(--accent);
-}
+    .brand:hover {
+      text-decoration: none;
+    }
 
-.download-btn{
-margin-left:auto;
-display:flex;
-align-items:center;
-gap:8px;
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1e3a5f, #2b6cb0);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
 
-color:#ff9f !important;  
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
 
-padding:8px 14px;
-border-radius:8px;
-font-size:.85rem;
-font-weight:600;
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.87rem;
+      font-weight: 500;
+      padding: 0.36rem 0.68rem;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
 
-text-decoration:none;
-transition:.2s;
-}
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
 
-.download-btn svg{
-width:18px;
-height:18px;
-}
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-.download-btn:hover{
-transform:translateY(-2px);
-box-shadow:0 0 15px rgba(34,197,94,.6);
-}
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      height: 34px;
+      padding: 0 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
 
-section{
-background:var(--card);
-border-radius:14px;
-padding:1.75rem;
-margin-bottom:1.75rem;
-border:1px solid #111;
-transition:all .25s ease;
-}
+    .icon-btn:hover {
+      border-color: var(--accent-2);
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-section:hover{
-transform:translateY(-4px);
-border:1px solid #22c55e;
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
 
-box-shadow:
-0 0 15px rgba(34,197,94,.4),
-0 0 35px rgba(34,197,94,.3),
-0 0 70px rgba(34,197,94,.25);
-}
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
 
-section h3{
-margin-top:0;
-margin-bottom:1rem;
-font-size:1.25rem;
-border-left:4px solid var(--accent);
-padding-left:.6rem;
-}
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem 2.25rem 1.9rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
 
-.summary{
-color:#d1fae5;
-}
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1e3a5f 0%, #2b6cb0 60%, #0f766e 100%);
+    }
 
-.skills{
-display:flex;
-flex-wrap:wrap;
-gap:.55rem;
-}
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
 
-.skill{
-background:rgba(34,197,94,.12);
-color:#bbf7d0;
-padding:.35rem .7rem;
-border-radius:999px;
-font-size:.85rem;
-transition:.2s;
-cursor:default;
-}
+    .hero-identity {
+      flex: 1 1 520px;
+    }
 
-.skill:hover{
-background:rgba(34,197,94,.35);
-transform:translateY(-2px);
-}
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 0.55rem;
+    }
 
-.role{
-margin-bottom:1.5rem;
-}
+    .eyebrow .sep {
+      opacity: 0.45;
+    }
 
-.role:last-child{
-margin-bottom:0;
-}
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--accent);
+      font-weight: 800;
+    }
 
-.role-header{
-display:flex;
-flex-wrap:wrap;
-justify-content:space-between;
-gap:.5rem;
-margin-bottom:.4rem;
-}
+    .hero-role {
+      margin: 0.45rem 0 0;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+    }
 
-.company{
-font-weight:600;
-font-size:1.05rem;
-}
+    .hero-role span {
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-.title{
-color:var(--accent);
-font-weight:500;
-}
+    .hero-summary {
+      margin: 1rem 0 0;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 68ch;
+      line-height: 1.65;
+    }
 
-.duration{
-color:var(--muted);
-font-size:.9rem;
-}
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.45rem;
+    }
 
-ul{
-margin:.5rem 0 0 1.2rem;
-}
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 9px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
 
-li{
-margin-bottom:.5rem;
-}
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+    }
 
-footer{
-text-align:center;
-color:var(--muted);
-font-size:.85rem;
-margin-top:2.5rem;
-opacity:.7;
-}
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
 
-</style>
+    .btn-primary {
+      background: #1e3a5f;
+      border-color: #1e3a5f;
+      color: #ffffff;
+    }
 
+    .btn-primary:hover {
+      background: #254875;
+      border-color: #254875;
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: #2b6cb0;
+      border-color: #2b6cb0;
+    }
+
+    [data-theme="dark"] .btn-primary:hover {
+      background: #3b82f6;
+      border-color: #3b82f6;
+    }
+
+    .contact-bar {
+      margin-top: 1.4rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.4rem;
+      align-items: center;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .contact-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-2);
+      flex-shrink: 0;
+    }
+
+    .copy-chip {
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.16rem 0.48rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-chip:hover {
+      background: var(--accent-soft);
+    }
+
+    .copy-chip.copied {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Section Layout */
+    .section {
+      margin-top: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Impact Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-value {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+      margin-top: 0.28rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .metric-sub {
+      margin-top: 0.14rem;
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Profile Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-card h3 {
+      margin: 0 0 0.42rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .summary-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* Technical Skills */
+    .skills-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-row:last-child {
+      border-bottom: none;
+    }
+
+    .skill-cat {
+      background: var(--surface-subtle);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .skill-items {
+      padding: 0.78rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.62rem;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.81rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--accent-2);
+    }
+
+    .tag.primary {
+      font-weight: 600;
+      border-color: rgba(43, 108, 176, 0.24);
+    }
+
+    /* Experience Cards */
+    .company-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.65rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .company-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .company-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .company-name {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .company-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.56rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .company-meta {
+      text-align: right;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .role-block {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 1.45rem;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .role-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-block::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 0.42rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--accent-2);
+    }
+
+    .role-block.current::before {
+      background: var(--accent-2);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .role-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .role-title {
+      margin: 0;
+      font-size: 1.01rem;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .role-dates {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .subhead {
+      margin: 0.7rem 0 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .bullets {
+      margin: 0.3rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .bullets li {
+      margin-bottom: 0.48rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullets strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Education */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-degree {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .edu-school {
+      margin: 0.2rem 0 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .edu-year {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-2);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .metrics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 1.5rem 1.25rem 1.35rem;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-cat {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 0.6rem 1rem;
+      }
+
+      .company-card {
+        padding: 1.2rem 1.1rem;
+      }
+
+      .company-meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Print Styles — clean ATS-friendly PDF when recruiters print */
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-subtle: #f0f4f8;
+        --accent: #1e3a5f;
+        --accent-2: #2b6cb0;
+        --text: #0f172a;
+        --text-secondary: #1e293b;
+        --muted: #4a5568;
+        --border: #cbd5e1;
+        --border-strong: #94a3b8;
+      }
+
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 9.5pt;
+        line-height: 1.42;
+      }
+
+      .topbar,
+      .hero-cta,
+      .copy-chip,
+      footer .footer-links {
+        display: none !important;
+      }
+
+      .container {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .hero,
+      .metric-card,
+      .summary-card,
+      .skills-card,
+      .company-card,
+      .edu-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .hero {
+        border: 1px solid #cbd5e1;
+        padding: 1rem 1.2rem;
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0.45rem;
+        margin-top: 0.75rem;
+      }
+
+      .section {
+        margin-top: 1.1rem;
+      }
+
+      .role-block {
+        break-inside: avoid;
+      }
+
+      a {
+        color: #1e3a5f !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<main class="container">
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="Aravindan Natesan Home">
+        <span class="brand-mark">AN</span>
+        <span>Aravindan Natesan</span>
+      </a>
 
-<header>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#summary">Summary</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+      </nav>
 
-<h1>Aravindan Natesan</h1>
-<h2>Software Engineer</h2>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="window.print()" title="Print or save this page as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="contact">
+  <main id="top" class="container">
 
-<span>📞 +91 9080767325</span>
+    <!-- Hero / Recruiter Above-the-Fold -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-top">
+        <div class="hero-identity">
+          <div class="eyebrow">
+            <span>Agentic AI</span>
+            <span class="sep">|</span>
+            <span>MCP &amp; RAG Systems</span>
+            <span class="sep">|</span>
+            <span>Python Engineering</span>
+          </div>
+          <h1>Aravindan Natesan</h1>
+          <p class="hero-role">
+            Associate Lead – AI &amp; Backend Engineering <span>at Hexnode (Mitsogo Technologies) · India</span>
+          </p>
+          <p class="hero-summary">
+            AI Engineer and Associate Lead with <strong>5.5+ years</strong> of experience building high-throughput Python/AWS enterprise SaaS systems, including <strong>~2 years</strong> shipping production agentic AI workflows, MCP servers, and hybrid RAG pipelines.
+          </p>
+        </div>
+      </div>
 
-<a href="mailto:aravindan.work@outlook.com">
-✉️ aravindan.work@outlook.com
-</a>
+      <div class="hero-cta">
+        <a href="mailto:aravindan.work@outlook.com" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-10 6L2 7"/>
+          </svg>
+          Email Me
+        </a>
+        <a href="https://linkedin.com/in/aravindan-natesan" target="_blank" rel="noopener noreferrer" class="btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/Aravindan22" target="_blank" rel="noopener noreferrer" class="btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="resume.pdf" download class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download PDF
+        </a>
+      </div>
 
-<a href="https://www.linkedin.com/in/aravindan-natesan/" target="_blank">
-🔗 LinkedIn
-</a>
+      <div class="contact-bar">
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <a href="tel:+919080767325" style="color: inherit;">+91 9080767325</a>
+        </span>
 
-<a href="resume.pdf" download class="download-btn">
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-10 6L2 7"/>
+          </svg>
+          <span>aravindan.work@outlook.com</span>
+          <button type="button" class="copy-chip" id="copyEmail" data-email="aravindan.work@outlook.com">Copy</button>
+        </span>
 
-<svg fill="#ff9f" height="200px" width="200px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 419.686 419.686" xml:space="preserve" stroke="#ff9f"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M415.436,279.342c-5.878-11.272-16.921-18.655-29.39-19.881V216.2l10.021-67.63c1.089-7.356-1.078-14.822-5.935-20.452 c-4.552-5.276-11.043-8.449-17.962-8.828V65.966c0-25.979-21.135-47.116-47.114-47.116h-76.504 c-25.459,0-38.974,10.751-48.843,18.601c-7.934,6.309-12.722,10.118-22.994,10.118H66.157c-23.151,0-41.985,18.356-41.985,40.918 v30.803c-6.917,0.379-13.41,3.552-17.962,8.828c-4.857,5.63-7.023,13.096-5.934,20.452l30.686,207.117 c1.857,12.537,12.62,21.824,25.295,21.824h243.668l5.135,7.361c6.977,9.996,18.416,15.963,30.604,15.963 c12.188,0,23.63-5.968,30.609-15.967l46.683-66.919C420.94,306.501,421.888,291.706,415.436,279.342z M54.96,119.252V88.487 c0-6.341,5.692-10.129,11.197-10.129h110.558c21.024,0,32.742-9.321,42.158-16.812c8.692-6.913,14.972-11.908,29.679-11.908h76.504 c9.003,0,16.326,7.325,16.326,16.328v53.286H54.96z M393.811,304.605l-46.682,66.919c-2.618,3.752-6.904,5.987-11.48,5.987 c-4.571,0-8.858-2.235-11.477-5.987l-46.682-66.919c-2.983-4.276-3.341-9.856-0.929-14.479c2.412-4.622,7.193-7.522,12.407-7.522 h19.626v-57.977c0-7.73,6.267-13.994,13.995-13.994h26.123c7.728,0,13.996,6.264,13.996,13.994v57.979h19.624 c5.215,0,9.996,2.899,12.409,7.522C397.152,294.749,396.793,300.329,393.811,304.605z"></path> </g></svg>
-Resume
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>India</span>
+        </span>
+      </div>
+    </section>
 
-</a>
+    <!-- Quantified Impact Strip -->
+    <section aria-label="Key impact metrics" class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">5.5+</div>
+        <div class="metric-label">Years Experience</div>
+        <div class="metric-sub">~2 yrs production Agentic AI</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">~70%</div>
+        <div class="metric-label">Token Reduction</div>
+        <div class="metric-sub">42K → 12K tokens · &gt;90% faithfulness</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">98%</div>
+        <div class="metric-label">Latency Cut</div>
+        <div class="metric-sub">PDF reports: 200s → ~3s</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">1M+</div>
+        <div class="metric-label">Req / 45 Min</div>
+        <div class="metric-sub">10K+ devices per tenant</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">100%</div>
+        <div class="metric-label">SLA Compliance</div>
+        <div class="metric-sub">Active Response · 1 yr</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">6</div>
+        <div class="metric-label">Engineers Mentored</div>
+        <div class="metric-sub">2× promoted at Hexnode</div>
+      </div>
+    </section>
 
-</div>
+    <!-- Profile Summary -->
+    <section id="summary" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Profile Summary</h2>
+        <span class="section-note">What I bring to the team</span>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <h3>Agentic AI &amp; Retrieval Architecture</h3>
+          <p>Architect stateful LangGraph multi-agent workflows, schema-validated Python MCP servers, and ChromaDB hybrid RAG pipelines backed by automated LLM evaluation suites and human-in-the-loop (HITL) controls.</p>
+        </article>
+        <article class="summary-card">
+          <h3>High-Scale Python &amp; Cloud Systems</h3>
+          <p>Deep production ownership across FastAPI, Django, DRF, Celery, RabbitMQ, Redis, PostgreSQL, React, and serverless AWS (Lambda, SQS, S3, EC2), resolving high-concurrency latency and database scaling bottlenecks.</p>
+        </article>
+        <article class="summary-card">
+          <h3>0→1 Delivery &amp; Active Response Ownership</h3>
+          <p>Senior member of the Active Response Team, owning urgent enterprise customer triage, rapid root-cause fixes, and 0→1 custom workflow delivery under strict SLAs with strong customer feedback.</p>
+        </article>
+        <article class="summary-card">
+          <h3>Technical Leadership</h3>
+          <p>Promoted twice at Hexnode (Software Engineer → Senior Software Engineer → Associate Lead); mentor 6 engineers and lead design reviews across AI guardrails, SQL/ORM tuning, and maintainable service boundaries.</p>
+        </article>
+      </div>
+    </section>
 
-</header>
+    <!-- Technical Skills -->
+    <section id="skills" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Technical Skills</h2>
+        <span class="section-note">Production stack</span>
+      </div>
+      <div class="skills-card">
+        <div class="skill-row">
+          <div class="skill-cat">Generative AI &amp; Agents</div>
+          <div class="skill-items">
+            <span class="tag primary">LangGraph</span>
+            <span class="tag primary">Model Context Protocol (MCP)</span>
+            <span class="tag primary">Multi-Agent Orchestration</span>
+            <span class="tag">Tool/Function Calling</span>
+            <span class="tag primary">Hybrid RAG (Vector + BM25/Keyword)</span>
+            <span class="tag">Context Engineering</span>
+            <span class="tag">Guardrails &amp; HITL</span>
+            <span class="tag">Structured Outputs (Pydantic)</span>
+            <span class="tag">LLM Evaluation</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Vector Stores &amp; LLMs</div>
+          <div class="skill-items">
+            <span class="tag primary">ChromaDB</span>
+            <span class="tag primary">AWS Bedrock (Claude)</span>
+            <span class="tag">OpenAI / Anthropic APIs</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Languages</div>
+          <div class="skill-items">
+            <span class="tag primary">Python</span>
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">SQL</span>
+            <span class="tag">HTML5</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Backend &amp; Async</div>
+          <div class="skill-items">
+            <span class="tag primary">FastAPI</span>
+            <span class="tag primary">Django</span>
+            <span class="tag">Django REST Framework (DRF)</span>
+            <span class="tag">Celery</span>
+            <span class="tag">RabbitMQ</span>
+            <span class="tag">Redis</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">SSE Streaming</span>
+            <span class="tag">Scrapy</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Databases &amp; Cloud</div>
+          <div class="skill-items">
+            <span class="tag primary">PostgreSQL</span>
+            <span class="tag">MySQL</span>
+            <span class="tag primary">AWS (Lambda, SQS, S3, EC2)</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git</span>
+            <span class="tag">CI/CD</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Frontend &amp; AI IDEs</div>
+          <div class="skill-items">
+            <span class="tag">React (Hooks, State Management)</span>
+            <span class="tag">Cursor</span>
+            <span class="tag">Claude</span>
+            <span class="tag">Antigravity</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section>
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Experience</h2>
+        <span class="section-note">5.5+ years · Enterprise SaaS &amp; AI</span>
+      </div>
 
-<h3>Professional Summary</h3>
+      <!-- Hexnode -->
+      <article class="company-card">
+        <div class="company-header">
+          <div>
+            <h3 class="company-name">Hexnode (Mitsogo Technologies Pvt Ltd)</h3>
+            <div class="company-badges">
+              <span class="pill">2× Promoted: SE → SSE → Associate Lead</span>
+            </div>
+          </div>
+          <div class="company-meta">India · Apr 2023 – Present</div>
+        </div>
 
-<p class="summary">
-Forward-looking Software Engineer with strong experience designing,
-building, and optimizing scalable backend systems. Proven ability to
-deliver high-performance, maintainable solutions in fast-paced,
-test-driven, cloud-native environments while owning critical production
-workloads end-to-end.
-</p>
+        <!-- Associate Lead -->
+        <div class="role-block current">
+          <div class="role-top">
+            <h4 class="role-title">Associate Lead – AI &amp; Backend Engineering</h4>
+            <span class="role-dates">Dec 2026 – Present</span>
+          </div>
+          <ul class="bullets">
+            <li><strong>Architecture &amp; Engineering Direction:</strong> Direct architectural standards and cross-team delivery across agentic AI workflows, MCP integrations, and core Python backend services supporting enterprise UEM deployments.</li>
+            <li><strong>Mentorship &amp; Design Reviews:</strong> Mentor <strong>6 engineers</strong> and lead architecture and code reviews focused on LLM orchestration guardrails, SQL/ORM query efficiency, API design consistency, and production reliability.</li>
+            <li><strong>AI Governance &amp; Eval Standards:</strong> Establish standardized LLM evaluation benchmarks, latency/token budgets, and approval controls governing production rollouts of autonomous remediation actions.</li>
+          </ul>
+        </div>
 
-</section>
+        <!-- Senior Software Engineer -->
+        <div class="role-block">
+          <div class="role-top">
+            <h4 class="role-title">Senior Software Engineer</h4>
+            <span class="role-dates">Feb 2025 – Nov 2026</span>
+          </div>
 
-<section>
+          <div class="subhead">AI Engineering &amp; Agentic Systems (0→1 Initiatives)</div>
+          <ul class="bullets">
+            <li><strong>UEM Agentic Assistant:</strong> Engineered a 0→1 stateful multi-agent assistant using <strong>LangGraph</strong>, <strong>FastAPI</strong>, and <strong>AWS Bedrock (Claude) / OpenAI APIs</strong> that queries live device inventory, diagnoses failed actions, and proposes endpoint remediation steps. Implemented persistent checkpointing, deterministic pre-guards, and <strong>human-in-the-loop (HITL) approval gates</strong> for high-impact device commands.</li>
+            <li><strong>Model Context Protocol (MCP) Servers:</strong> Designed and built Python <strong>MCP servers</strong> exposing internal UEM device, policy, and reporting APIs as standardized, schema-validated tools (<strong>Pydantic</strong>) for LLM clients with strict role-based permission boundaries.</li>
+            <li><strong>Context-Aware Routing &amp; Hybrid RAG Engine:</strong> Replaced naive full-context retrieval with a two-stage intent router and hybrid search pipeline (<strong>ChromaDB</strong> vector search + BM25/keyword filtering) paired with <strong>SSE streaming</strong>—cutting per-request context tokens by <strong>~70%</strong> (~42K → ~12K tokens), reducing time-to-first-token (~14s → ~4s), and maintaining <strong>&gt;90%</strong> answer faithfulness across an automated LLM evaluation suite.</li>
+            <li><strong>Serverless AI Execution &amp; Guardrails:</strong> Deployed event-driven agent validation and policy-check workflows on <strong>AWS Lambda + SQS</strong>, enforcing Pydantic structured-output validation, iteration caps, and deterministic fallback paths to prevent hallucinated tool execution.</li>
+          </ul>
 
-<h3>Skills</h3>
+          <div class="subhead">Active Response Team &amp; Backend Architecture</div>
+          <ul class="bullets">
+            <li><strong>Active Response Team (Senior Engineer):</strong> Led a team of <strong>4 junior engineers</strong> while triaging urgent enterprise customer bugs and production incidents end-to-end; coordinated rapid root-cause fixes and customer-specific customizations under tight enterprise SLAs, maintaining <strong>100% SLA compliance</strong> over 1 year and earning direct <strong>positive customer feedback</strong> from enterprise accounts.</li>
+            <li><strong>0→1 Enterprise Workflow Customizations:</strong> Scoped and shipped greenfield customer-driven capabilities—including custom policy-trigger automation and tailored compliance reporting exports—from ambiguous enterprise requirements to production deployment.</li>
+            <li><strong>Serverless Offloading &amp; 98% Latency Reduction:</strong> Eliminated a 200s PDF report-generation bottleneck—cutting end-to-end latency by <strong>98% (200s → ~3s)</strong>—by restructuring redundant Django ORM/SQL queries and offloading CPU-bound <code>wkhtmltopdf</code> rendering to a lightweight <code>pypdf</code> microservice on <strong>AWS Lambda</strong>.</li>
+          </ul>
+        </div>
 
-<div class="skills">
+        <!-- Software Engineer -->
+        <div class="role-block">
+          <div class="role-top">
+            <h4 class="role-title">Software Engineer</h4>
+            <span class="role-dates">Apr 2023 – Jan 2025</span>
+          </div>
+          <ul class="bullets">
+            <li><strong>High-Burst p99 Optimization (1M+ Req/45 Min):</strong> Resolved severe p99 latency spikes during thundering-herd bulk device check-ins (<strong>1M+ requests per 45-minute window</strong> across <strong>10,000+ managed devices</strong> per dedicated tenant) by introducing a <strong>Redis</strong> caching layer in front of repetitive policy and configuration lookups—stabilizing peak rollouts and driving <strong>positive customer feedback</strong> from large enterprise deployments.</li>
+            <li><strong>Database Indexing &amp; Query Tuning:</strong> Profiled slow production queries across PostgreSQL and MySQL using <code>EXPLAIN ANALYZE</code> and introduced targeted single-column and <strong>composite indexes</strong>, eliminating full table scans and reducing database CPU utilization under peak load.</li>
+            <li><strong>Asynchronous &amp; Event-Driven Pipelines:</strong> Architected and scaled distributed workflows using <strong>Celery, RabbitMQ, and AWS Lambda + SQS</strong> for bulk device commands, push notifications, and scheduled reports with failure isolation and independent worker scaling.</li>
+            <li><strong>Full-Stack Delivery &amp; Integrations:</strong> Built and integrated Django REST Framework (DRF) APIs with <strong>React</strong> frontends (hooks, state management) to deliver responsive enterprise workflows and tenant configuration screens.</li>
+          </ul>
+        </div>
+      </article>
 
-<span class="skill">Python</span>
-<span class="skill">Django</span>
-<span class="skill">Django REST Framework</span>
-<span class="skill">FastAPI</span>
-<span class="skill">Celery</span>
-<span class="skill">React</span>
-<span class="skill">JavaScript</span>
-<span class="skill">AWS S3</span>
-<span class="skill">AWS Lambda</span>
-<span class="skill">AWS EC2</span>
-<span class="skill">RabbitMQ</span>
-<span class="skill">Docker</span>
-<span class="skill">Git</span>
-<span class="skill">GitLab</span>
-<span class="skill">Cursor</span>
+      <!-- Checktronix / Lightcast -->
+      <article class="company-card">
+        <div class="company-header">
+          <div>
+            <h3 class="company-name">Checktronix India Pvt Ltd (A Lightcast Company)</h3>
+          </div>
+          <div class="company-meta">India · Jun 2021 – Apr 2023</div>
+        </div>
 
-</div>
+        <div class="role-block">
+          <div class="role-top">
+            <h4 class="role-title">Software Engineer</h4>
+            <span class="role-dates">Jun 2021 – Apr 2023</span>
+          </div>
+          <ul class="bullets">
+            <li><strong>Platform Modernization &amp; AWS Migration:</strong> Upgraded the shared base scraping framework, runtime, and compatibility shims from Python 2.7 to Python 3.7—preserving backward compatibility across <strong>30,000+ Scrapy spiders</strong> without requiring manual spider rewrites—and migrated infrastructure from on-premise servers to <strong>AWS Cloud</strong>, improving reliability and maintainability.</li>
+            <li><strong>High-Throughput Validation Pipeline:</strong> Optimized a URL-validation service to sustain <strong>800+ URLs/second</strong> throughput; built automated <strong>Celery</strong> workers to schedule, validate, and deliver structured feed datasets to <strong>AWS S3</strong>.</li>
+            <li><strong>0→1 Internal Monitoring Dashboard:</strong> Initiated and delivered a full-stack monitoring dashboard (<strong>Django backend + React frontend</strong>) enabling data teams to visualize, audit, and manage scrape runs, cutting manual log investigation and improving workflow traceability.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
 
-</section>
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-card">
+        <div>
+          <h3 class="edu-degree">Bachelor of Engineering in Computer Science and Engineering</h3>
+          <p class="edu-school">Sona College of Technology, India</p>
+        </div>
+        <span class="edu-year">Graduated: 2021</span>
+      </div>
+    </section>
 
-<section>
+    <footer>
+      <span>© 2026 Aravindan Natesan · Hosted on GitHub Pages</span>
+      <div class="footer-links">
+        <a href="mailto:aravindan.work@outlook.com">Email</a>
+        <a href="https://linkedin.com/in/aravindan-natesan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Aravindan22" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="resume.pdf" download>Resume PDF</a>
+      </div>
+    </footer>
 
-<h3>Experience</h3>
+  </main>
 
-<div class="role">
+  <script>
+    // Copy email button
+    const copyBtn = document.getElementById("copyEmail");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const email = copyBtn.getAttribute("data-email");
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = "Copied!";
+          copyBtn.classList.add("copied");
+          setTimeout(() => {
+            copyBtn.textContent = "Copy";
+            copyBtn.classList.remove("copied");
+          }, 1800);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
 
-<div class="role-header">
+    // Light / Dark theme toggle (default: crisp recruiter-friendly light mode)
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
 
-<div>
-<div class="company">Hexnode (Mitsogo Technologies Pvt Ltd)</div>
-<div class="title">Senior Software Engineer</div>
-</div>
+    const sunSvg = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>';
 
-<div class="duration">
-April 2023 – Present
-</div>
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      if (themeIcon) themeIcon.innerHTML = theme === "dark" ? sunSvg : moonSvg;
+    }
 
-</div>
+    const savedTheme = localStorage.getItem("resume-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    }
 
-<ul>
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("resume-theme", next); } catch {}
+      });
+    }
 
-<li>Optimized backend services using Python, Django, and DRF reducing API response times by <strong>85%</strong>.</li>
-<li>Implemented Celery and AWS Lambda for scalable background processing.</li>
-<li>Handled high-priority production issues in rapid-response team.</li>
-<li>Mentored junior engineers on debugging and performance optimization.</li>
-<li>Designed an MCP-based API abstraction layer to expose Hexnode MDM capabilities to Agentic AI systems, enabling natural-language-driven automation of administrative tasks (policy enforcement, device grouping, workflow orchestration) and bridging traditional SaaS with AI-driven operations.</li>
+    // Active section highlight in nav
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
 
-</ul>
+    if ("IntersectionObserver" in window && sections.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = "#" + entry.target.id;
+            navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+          }
+        });
+      }, { rootMargin: "-30% 0px -55% 0px" });
 
-</div>
-
-<div class="role">
-
-<div class="role-header">
-
-<div>
-<div class="company">Checktronix India Pvt Ltd (Lightcast)</div>
-<div class="title">Software Engineer</div>
-</div>
-
-<div class="duration">
-June 2021 – April 2023
-</div>
-
-</div>
-
-<ul>
-
-<li>Migrated legacy system from Python 2.7 to Python 3.7 supporting <strong>30,000+ Scrapy projects</strong>.</li>
-<li>Built validation pipeline processing <strong>800+ URLs per second</strong>.</li>
-<li>Developed monitoring dashboard for scraped dataset pipelines.</li>
-
-</ul>
-
-</div>
-
-</section>
-
-<section>
-
-<h3>Education</h3>
-
-<div class="role-header">
-
-<div>
-<div class="company">Sona College of Technology</div>
-<div class="title">B.E Computer Science and Engineering</div>
-</div>
-
-<div class="duration">
-2017 – 2021
-</div>
-
-</div>
-
-<p>CGPA: <strong>8.40</strong></p>
-
-</section>
-
-<footer>
-
-© 2026 Aravindan Natesan · Hosted on GitHub Pages
-
-</footer>
-
-</main>
-
+      sections.forEach(sec => observer.observe(sec));
+    }
+  </script>
 </body>
 </html>
