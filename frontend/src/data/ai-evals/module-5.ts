@@ -34,6 +34,80 @@ export const module5: EvalModuleData = {
       'Pin the judge model ID and prompt version beside every score and continue periodic human spot checks',
     ],
   },
+  guide: {
+    title: 'Step-by-Step Guide: Build and Align an LLM Judge',
+    goal: 'Build a binary PASS/FAIL LLM judge for "Assumes device", align it on `dev`, test it once on `test`, and check for position bias.',
+    prerequisites: [
+      'A tested rubric with human agreement (from Module 3).',
+      'Labeled traces in `data/exercise8_labeled_traces.csv` (112 rows: 11 `train`, 45 `dev`, 56 `test`).',
+      'Pairwise test data in `data/exercise9_pairs.csv` (20 pairs).',
+      'Python environment with `notebooks/05_llm_judge.ipynb` (or an API key for live runs).',
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Confirm You Need an LLM Judge',
+        action: 'Check if a deterministic Python rule can test the failure mode first. Use an LLM judge only when code checks cannot capture the rule.',
+        check: 'Confirm two humans agree on `PASS` vs `FAIL` for the rubric before you write a prompt.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Build the 6-Part Judge Prompt',
+        action: 'Write one binary `PASS`/`FAIL` prompt for one failure mode using `build_judge_prompt()` in `beefcake/judge.py`. Include role, app context, rubric rules, reasoning-first JSON, and examples from `train` only.',
+        check: 'Verify the prompt sends only `USER` and `BOT` text, and contains zero `dev` or `test` examples.',
+        command: 'from beefcake.judge import ASSUMES_DEVICE_JUDGE\nprint(ASSUMES_DEVICE_JUDGE)',
+        language: 'python',
+      },
+      {
+        stepNumber: 3,
+        title: 'Run the Judge on the Dev Split',
+        action: 'Run `judge_all()` on the 45 `dev` rows. Record `TPR` and `TNR` with `tpr_tnr()`, where `PASS` is the positive class.',
+        check: 'Compare against the recorded Haiku 4.5 baseline: `dev` `TPR = 0.815`, `TNR = 0.944`. Stop if `TPR + TNR <= 1`.',
+        command: 'dev_run = judge_all(dev, my_judge)\nprint(tpr_tnr(dev_run["Assumes device"], dev_run["Judge"]))',
+        language: 'python',
+      },
+      {
+        stepNumber: 4,
+        title: 'Read Every Disagreement on Dev',
+        action: 'Inspect each row where human and judge labels differ. Put each mismatch in one bucket: judge error, human label error, or ambiguous rubric edge case.',
+        check: 'Look for scope leak (like `A015`, `A022`, `A095`) and numeric/date rules that belong in code.',
+      },
+      {
+        stepNumber: 5,
+        title: 'Improve Once and Run Test One Time',
+        action: 'Fix the rubric wording in the prompt from your `dev` notes. Rerun `dev`, then set `RUN_TEST = True` and run the 56 `test` rows one time only.',
+        check: 'Record `TPR`, `TNR`, and `min(TPR, TNR)`. Do not edit the prompt after you see the `test` score.',
+        command: 'test_run = judge_all(test, my_judge)\nrates = tpr_tnr(test_run["Assumes device"], test_run["Judge"])\nprint(rates, "min:", min(rates["TPR"], rates["TNR"]))',
+        language: 'python',
+      },
+      {
+        stepNumber: 6,
+        title: 'Correct the Production Pass Rate',
+        action: 'Run `corrected_pass_rate()` with the `test` labels and production verdicts to apply the Rogan-Gladen formula and compute a 95% bootstrap interval.',
+        check: 'Verify `TPR + TNR > 1` on `test`. On the repo log (`0.712` observed), the corrected estimate is `0.781`.',
+        command: 'result = corrected_pass_rate(test_run["Assumes device"], test_run["Judge"], judged)\nprint(result)',
+        language: 'python',
+      },
+      {
+        stepNumber: 7,
+        title: 'Run the Pairwise Swap Test',
+        action: 'Before you trust a pairwise judge, run `swap_test()` on `data/exercise9_pairs.csv` so each pair is judged as `(A, B)` and `(B, A)`.',
+        check: 'Check the `Consistent` column. High flip rates prove position bias (Haiku 4.5 scored `0/20` consistent in `swap_test.csv`).',
+        command: 'swaps = swap_test(pairs)\nprint(f"{(~swaps[\'Consistent\'].astype(bool)).sum()} of {len(swaps)} flipped")',
+        language: 'python',
+      },
+      {
+        stepNumber: 8,
+        title: 'Pin Metadata and Save to Phoenix',
+        action: 'Save the exact judge model ID and prompt version beside every score. Log verdicts and reasoning explanations as span annotations in Arize Phoenix.',
+        check: 'Confirm the metric name matches your rubric and version (for example, `assumes_device_v1`).',
+      },
+    ],
+    expectedResult:
+      'A versioned binary judge with measured `TPR`/`TNR` on a held-out `test` split (baseline: `0.912` / `1.000`), a Rogan-Gladen corrected production pass rate with a 95% interval, and a verified swap-test report.',
+    commonMistake:
+      'Putting `dev` or `test` traces into few-shot examples, tuning the prompt on `test`, or trusting raw accuracy when an always-pass judge has `0%` `TNR`.',
+  },
   lessonSections: [
     {
       id: 'when-to-use-judge',

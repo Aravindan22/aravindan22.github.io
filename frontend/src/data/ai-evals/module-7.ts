@@ -31,6 +31,59 @@ export const module7: EvalModuleData = {
       'Combine four production evidence streams (monitoring, manual review, user feedback, A/B testing) to feed the next round.',
     ],
   },
+  guide: {
+    title: 'Step-by-Step Guide: Close the Eval Loop',
+    goal: 'Compare v1.0 and v1.1 traces, find the T20 retrieval miss, and plan one safe fix.',
+    prerequisites: [
+      'Companion repo cloned locally with Python installed.',
+      'Terminal open at the root of `evaluating-ai-systems`.',
+      'Basic familiarity with `docs/policies.md` and `beefcake/bot.py`.',
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Pick one failure pattern',
+        action: 'Check the failure counts in `data/traces_v1_labeled.csv`. Find the largest fixable problem.',
+        check: 'Confirm `Invents policy` is the top failure at `8/25` (32%).',
+      },
+      {
+        stepNumber: 2,
+        title: 'Write one clear hypothesis',
+        action: 'Open `beefcake/bot.py` and read the rule added in `PROMPTS["v1.1"]`. Keep all other variables fixed.',
+        check: 'Confirm only the policy-grounding rule changed between `v1.0` and `v1.1`.',
+      },
+      {
+        stepNumber: 3,
+        title: 'Set the pass bar first',
+        action: 'Write your "good enough" target before you inspect the diff. Include both capability and regression checks.',
+        check: 'Confirm you wrote a target like: fix at least 3 policy hallucinations with 0 regressions.',
+      },
+      {
+        stepNumber: 4,
+        title: 'List every changed answer',
+        action: 'Run a short Python command to compare `traces_v1_labeled.csv` and `traces_v1.1_labeled.csv` row by row.',
+        check: 'Confirm exactly 4 traces changed: `T10`, `T18`, `T20`, and `T21`.',
+        command: `python3 -c 'import csv; v1={r["Trace ID"]:r for r in csv.DictReader(open("data/traces_v1_labeled.csv"))}; v11={r["Trace ID"]:r for r in csv.DictReader(open("data/traces_v1.1_labeled.csv"))}; print([k for k in sorted(v1) if v1[k]["AI Response"]!=v11[k]["AI Response"]])'`,
+        language: 'bash',
+      },
+      {
+        stepNumber: 5,
+        title: 'Check the T20 trace and policy',
+        action: 'Compare the `Retrieved Chunks` for `T20` in `data/traces_v1.csv` against `docs/policies.md#coach-subscription`.',
+        check: 'Confirm BM25 top-3 missed `policies#coach-subscription`, so v1.1 hedged instead of stating "no refunds for partial months."',
+      },
+      {
+        stepNumber: 6,
+        title: 'Fix the lowest layer next',
+        action: 'Use Hamel Husain\'s fix order (`Data/Retrieval -> Prompt -> Tools -> Model -> Sampling`) to choose the `v1.2` fix.',
+        check: 'Confirm the next change targets retrieval, not the prompt. Promote fixed capability cases to your CI regression suite.',
+      },
+    ],
+    expectedResult:
+      'You find the hidden T20 retrieval bug behind a passing rubric and have a clean, single-variable plan for `v1.2`.',
+    commonMistake:
+      'Do not trust a FAIL-to-PASS rubric flip without reading the response and retrieved chunks. A hedge can pass the rubric and still fail the user.',
+  },
   lessonSections: [
     {
       id: 'five-step-improvement-loop',

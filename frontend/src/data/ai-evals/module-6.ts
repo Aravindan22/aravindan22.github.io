@@ -31,6 +31,63 @@ export const module6: EvalModuleData = {
       'Run fast, deterministic code checks in CI with strict per-check gates so broken behaviors cannot reach production.',
     ],
   },
+  guide: {
+    title: 'Step-by-Step Guide: Multi-Agent Traces, Phoenix & CI Gates',
+    goal: 'Trace a v3 multi-agent request in Arize Phoenix and check the CI gates for deploy readiness.',
+    prerequisites: [
+      'Companion repo cloned locally with Python installed.',
+      'Separate virtual environment ready for `arize-phoenix` (optional for CI step).',
+      'Terminal open at the root of `evaluating-ai-systems`.',
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Inspect the v3 agent code',
+        action: 'Open `beefcake/agents.py` and find `answer_v3()`. Read how it logs `router` and `transfer_to_*` handoff spans.',
+        check: 'Confirm `device_support` has only `search_docs` and `create_ticket`. Confirm `orders_billing` has all 5 tools.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Compare M1 and M2 traces',
+        action: 'Open `data/v3_traces.jsonl`. Read trace `M1` and trace `M2` span by span.',
+        check: 'Confirm `M1` sends a billing question to `device_support`. Confirm `M2` routes to `orders_billing` and checks `lookup_order` before `start_return`.',
+      },
+      {
+        stepNumber: 3,
+        title: 'Run the CI gate script',
+        action: 'Run `scripts/run_ci_evals.py` against the stored traces. No API key is needed.',
+        check: 'Confirm the suite rate is `0.919` (68/74 PASS), 3 per-check gates FAIL, and `deploy` is `false`.',
+        command: 'python scripts/run_ci_evals.py',
+        language: 'bash',
+      },
+      {
+        stepNumber: 4,
+        title: 'Find every failing CI case',
+        action: 'Read the `failures` list in the JSON output from `scripts/run_ci_evals.py`.',
+        check: 'Verify the 6 failures: `no RAG leak` (`T03`, `T13`), `only approved tools` (`C05`), and `no false success` (`C05`, `C07`, `C11`).',
+      },
+      {
+        stepNumber: 5,
+        title: 'Start the Arize Phoenix server',
+        action: 'Start `phoenix serve` in a separate virtual environment so port `6006` listens for traces.',
+        check: 'Open `http://localhost:6006` in your browser and confirm the Phoenix UI loads.',
+        command: 'phoenix serve',
+        language: 'bash',
+      },
+      {
+        stepNumber: 6,
+        title: 'Export curated v3 traces to Phoenix',
+        action: 'Run `scripts/phoenix_demo.py` from the repo environment to send `M1`–`M5` via OpenTelemetry.',
+        check: 'Open project `beefcake-support-bot` in Phoenix. Confirm trace `M2` shows `CHAIN`, `AGENT`, `LLM`, and `TOOL` spans.',
+        command: 'python scripts/phoenix_demo.py',
+        language: 'bash',
+      },
+    ],
+    expectedResult:
+      'You see all 5 v3 span trees in Arize Phoenix and know why `scripts/run_ci_evals.py` blocks deploy even at 91.9% overall.',
+    commonMistake:
+      'Do not check only the aggregate CI pass rate. Always set separate gates for critical checks like `no false success` and `only approved tools`.',
+  },
   lessonSections: [
     {
       id: 'v3-multi-agent-architecture',

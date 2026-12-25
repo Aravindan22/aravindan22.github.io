@@ -103,6 +103,7 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
 
   const tocLinks = [
     { id: 'overview', label: 'Overview' },
+    ...(module.guide ? [{ id: 'guide', label: 'Guide' }] : []),
     { id: 'lessons', label: 'Deep Lesson' },
     { id: 'repo-examples', label: 'Repo Examples' },
     { id: 'phoenix-lab', label: 'Arize Phoenix Lab' },
@@ -291,6 +292,95 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
           </div>
         </div>
       </section>
+
+      {/* ASD-STE100 75% Step-by-Step Guide */}
+      {module.guide ? (
+        <section id="guide" className="mt-12 scroll-mt-32">
+          <div className="rounded-3xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+                ASD-STE100 75% Guide
+              </span>
+              <span className="font-mono text-xs text-muted">
+                {module.guide.steps.length} steps
+              </span>
+            </div>
+
+            <h2 className="mt-3 text-xl font-bold tracking-tight text-ink sm:text-2xl">
+              {module.guide.title}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+              <strong className="text-ink">Goal:</strong>{' '}
+              {renderInline(module.guide.goal, 'guide-goal')}
+            </p>
+
+            <div className="mt-4 rounded-xl border border-border bg-surface-subtle p-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
+                Prerequisites
+              </h3>
+              <ul className="mt-2 space-y-1.5">
+                {module.guide.prerequisites.map((prereq, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-sm text-ink-secondary">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2" />
+                    <span>{renderInline(prereq, `guide-prereq-${idx}`)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ol className="mt-6 space-y-4">
+              {module.guide.steps.map((step) => (
+                <li
+                  key={step.stepNumber}
+                  className="rounded-2xl border border-border bg-bg p-5"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent font-mono text-xs font-bold text-white dark:text-slate-950">
+                      {step.stepNumber}
+                    </span>
+                    <div className="min-w-0 flex-1 space-y-2.5">
+                      <h3 className="text-base font-bold text-ink">{step.title}</h3>
+                      <p className="text-sm leading-relaxed text-ink-secondary">
+                        <strong className="text-ink">Action:</strong>{' '}
+                        {renderInline(step.action, `guide-action-${step.stepNumber}`)}
+                      </p>
+                      {step.command ? (
+                        <CodeBlock
+                          language={step.language ?? 'bash'}
+                          code={step.command}
+                        />
+                      ) : null}
+                      <div className="rounded-lg border border-success/30 bg-success-soft/60 px-3.5 py-2.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+                        <strong className="text-success">Check:</strong>{' '}
+                        {renderInline(step.check, `guide-check-${step.stepNumber}`)}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-success/30 bg-success-soft/50 p-4">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-success">
+                  Expected Result
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                  {renderInline(module.guide.expectedResult, 'guide-expected')}
+                </p>
+              </div>
+              <div className="rounded-xl border border-warn/30 bg-warn-soft/60 p-4">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-warn">
+                  Common Mistake
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                  {renderInline(module.guide.commonMistake, 'guide-mistake')}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Deep Lesson Sections */}
       <section id="lessons" className="mt-12 scroll-mt-32">

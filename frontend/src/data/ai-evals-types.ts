@@ -97,6 +97,24 @@ export interface EvalQuickLearn {
   takeaway: string;
 }
 
+export interface EvalGuideStep {
+  stepNumber: number;
+  title: string;
+  action: string;
+  check: string;
+  command?: string;
+  language?: string;
+}
+
+export interface EvalModuleGuide {
+  title: string;
+  goal: string;
+  prerequisites: string[];
+  steps: EvalGuideStep[];
+  expectedResult: string;
+  commonMistake: string;
+}
+
 export interface EvalModuleData {
   moduleNumber: EvalModuleNumber;
   slug: string;
@@ -107,6 +125,7 @@ export interface EvalModuleData {
   videoUrl: string;
   repoUrl: string;
   overview: EvalModuleOverview;
+  guide?: EvalModuleGuide;
   lessonSections: EvalLessonSection[];
   repoExamples: EvalRepoExample[];
   phoenixGuide: EvalPhoenixGuide;

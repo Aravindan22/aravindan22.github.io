@@ -28,6 +28,65 @@ export const module1: EvalModuleData = {
       'Set up trace observability with Arize Phoenix early so you can inspect every prompt, chunk, and response',
     ],
   },
+  guide: {
+    title: 'Choose the Right Eval and Start Arize Phoenix',
+    goal: 'Select the cheapest eval for each AI feature and inspect your first trace in Arize Phoenix.',
+    prerequisites: [
+      'Python 3.10 or newer is installed on your machine.',
+      'The `evaluating-ai-systems` repository is cloned locally.',
+      'You have two terminal windows open.',
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'List the product facts',
+        action: 'Open `docs/policies.md` and read the return, warranty, and Coach refund rules.',
+        check: 'Confirm you see 30-day returns, 2-year Row/Bell warranty, 1-year Pulse warranty, and no partial-month Coach refunds.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Pick one eval type per feature',
+        action: 'For each AI feature, choose the cheapest check that works: code check, LLM judge, expert review, or business metric.',
+        check: 'Confirm hard rules (JSON, tool allow-lists, policy numbers) use code checks, not LLM judges.',
+      },
+      {
+        stepNumber: 3,
+        title: 'Create a Phoenix environment',
+        action: 'In Terminal 1, make a separate virtual environment and install `arize-phoenix`.',
+        check: 'Confirm `pip install arize-phoenix` finishes with no errors.',
+        command: `python3 -m venv .venv-phoenix
+source .venv-phoenix/bin/activate
+pip install arize-phoenix`,
+        language: 'bash',
+      },
+      {
+        stepNumber: 4,
+        title: 'Start the Phoenix server',
+        action: 'Run `phoenix serve` in Terminal 1 and keep this terminal open.',
+        check: 'Open `http://localhost:6006` in your browser and confirm the Phoenix dashboard loads.',
+        command: 'phoenix serve',
+        language: 'bash',
+      },
+      {
+        stepNumber: 5,
+        title: 'Send your first traces',
+        action: 'In Terminal 2, activate the repo venv, install `arize-phoenix-otel`, and run the demo script.',
+        check: 'Confirm the terminal prints that traces were sent to `beefcake-support-bot`.',
+        command: `source .venv/bin/activate
+pip install arize-phoenix-otel
+python scripts/phoenix_demo.py`,
+        language: 'bash',
+      },
+      {
+        stepNumber: 6,
+        title: 'Inspect one trace',
+        action: 'Open project `beefcake-support-bot` in Phoenix and click trace `M2`.',
+        check: 'Confirm you can see the user question, tool spans, and final answer.',
+      },
+    ],
+    expectedResult: 'You have a mapped eval plan for your features and a working local Arize Phoenix UI showing trace `M2`.',
+    commonMistake: 'Do not install `arize-phoenix` inside the repo venv. Keep it separate to avoid OpenAI SDK conflicts with LiteLLM.',
+  },
   lessonSections: [
     {
       id: 'wengrows-law-and-beefcake',

@@ -28,6 +28,65 @@ export const module2: EvalModuleData = {
       'Group similar notes into actionable failure modes, count them, and prioritize by frequency × harm',
     ],
   },
+  guide: {
+    title: 'Run Error Analysis on BeefCake Traces',
+    goal: 'Label traces with open coding, group failures with axial coding, and rank them by frequency × harm.',
+    prerequisites: [
+      'The `evaluating-ai-systems` repository venv is active.',
+      'You have `docs/policies.md` and `docs/row_manual.md` ready to check facts.',
+      'Optional: Arize Phoenix is running at `http://localhost:6006`.',
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Inspect realistic test questions',
+        action: 'Open `data/test_questions.csv` and read queries `T01`, `T02`, `T03`, `T14`, `T20`, and `T23`.',
+        check: 'Confirm you see lowercase text, typos, and missing product names.',
+      },
+      {
+        stepNumber: 2,
+        title: 'Open the error analysis notebook',
+        action: 'Start Jupyter from the repo venv and open `notebooks/02_error_analysis.ipynb`.',
+        check: 'Confirm the setup cell runs and loads `data/exercise2_traces.csv`.',
+        command: '.venv/bin/jupyter notebook notebooks/02_error_analysis.ipynb',
+        language: 'bash',
+      },
+      {
+        stepNumber: 3,
+        title: 'Read the full trace',
+        action: 'Call `show_trace(ex2, i)` and read `User Query`, `History` (system prompt + BM25 chunks), and `AI Response`.',
+        check: 'Confirm you read the retrieved chunks before you grade the answer.',
+      },
+      {
+        stepNumber: 4,
+        title: 'Write one open code',
+        action: 'Write `PASS`, `unresolved`, or one short note describing what went wrong. Do not fix the prompt yet.',
+        check: 'Confirm you describe the user-facing failure separately from the suspected root cause.',
+      },
+      {
+        stepNumber: 5,
+        title: 'Group notes into failure modes',
+        action: 'Put similar notes into named groups (axial coding) and count the traces in each group.',
+        check: 'Compare your counts with `data/traces_v1_labeled.csv` (`Invents policy` is 8/25).',
+      },
+      {
+        stepNumber: 6,
+        title: 'Rank by frequency × harm',
+        action: 'Sort your failure modes by both count and customer risk.',
+        check: 'Confirm rare high-harm items like `T02` (medical back advice, 1/25) stay visible.',
+      },
+      {
+        stepNumber: 7,
+        title: 'Review spans in Arize Phoenix',
+        action: 'Run `python scripts/phoenix_demo.py`, open trace `M1` and `M2`, add an `open_code` annotation, and filter `FAIL`.',
+        check: 'Confirm Phoenix shows only the traces you marked `FAIL`.',
+        command: 'python scripts/phoenix_demo.py',
+        language: 'bash',
+      },
+    ],
+    expectedResult: 'You have open codes for the batch, a counted list of failure modes, and a ranked priority list for Module 3.',
+    commonMistake: 'Do not fix the prompt after reading trace 3. Finish coding the full batch first so you see every pattern.',
+  },
   lessonSections: [
     {
       id: 'three-step-workflow',
