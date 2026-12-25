@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { EvalQAItem, QADifficulty } from '@/data/ai-evals-types';
+import { MarkdownRenderer } from '../MarkdownRenderer';
 
 interface ModuleQAAccordionProps {
   items: EvalQAItem[];
@@ -203,9 +204,7 @@ export function ModuleQAAccordion({ items }: ModuleQAAccordionProps) {
                 </button>
                 {isOpen ? (
                   <div className="border-t border-border bg-surface-subtle/40 px-5 py-4">
-                    <div className="whitespace-pre-line text-sm leading-relaxed text-ink-secondary">
-                      {item.answer}
-                    </div>
+                    <MarkdownRenderer content={item.answer} />
                   </div>
                 ) : null}
               </div>

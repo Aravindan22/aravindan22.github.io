@@ -6,7 +6,7 @@ interface MarkdownRendererProps {
   content: string;
 }
 
-function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
+export function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   // Matches: `code`, **bold**, *italic*, [label](url)
   const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;

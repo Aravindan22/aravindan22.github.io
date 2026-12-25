@@ -7,6 +7,7 @@ import type {
   EvalQAItem,
   EvalQuickLearn,
 } from '@/data/ai-evals-types';
+import { MarkdownRenderer, renderInline } from '../MarkdownRenderer';
 
 interface InstructorPanelProps {
   instructor: EvalInstructor;
@@ -193,7 +194,9 @@ export function InstructorPanel({
         </span>
       </div>
 
-      <p className="mt-4 text-sm leading-relaxed text-ink-secondary">{instructor.greeting}</p>
+      <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+        {renderInline(instructor.greeting, 'inst-greeting')}
+      </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-border bg-success-soft/60 p-4">
@@ -204,7 +207,7 @@ export function InstructorPanel({
             Right Mindset
           </div>
           <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
-            {instructor.mindset}
+            {renderInline(instructor.mindset, 'inst-mindset')}
           </p>
         </div>
 
@@ -217,7 +220,7 @@ export function InstructorPanel({
             Common Pitfall
           </div>
           <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
-            {instructor.commonPitfall}
+            {renderInline(instructor.commonPitfall, 'inst-pitfall')}
           </p>
         </div>
       </div>
@@ -276,8 +279,8 @@ export function InstructorPanel({
                   {entry.tag}
                 </span>
               </div>
-              <div className="whitespace-pre-line text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                {entry.response}
+              <div className="mt-1">
+                <MarkdownRenderer content={entry.response} />
               </div>
             </div>
           ))}

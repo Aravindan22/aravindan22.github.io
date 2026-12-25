@@ -6,6 +6,7 @@ import type { EvalDifficulty, EvalModuleData } from '@/data/ai-evals-types';
 import { CodeBlock } from './CodeBlock';
 import { InstructorPanel } from './InstructorPanel';
 import { ModuleQAAccordion } from './ModuleQAAccordion';
+import { MarkdownRenderer, renderInline } from '../MarkdownRenderer';
 
 const STORAGE_COMPLETED_KEY = 'ai-evals-completed-modules-v1';
 
@@ -246,7 +247,7 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
               What This Module Is
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-              {module.overview.whatItIs}
+              {renderInline(module.overview.whatItIs, 'what-it-is')}
             </p>
           </div>
 
@@ -255,10 +256,10 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
               What It Produces
             </h3>
             <ul className="mt-2 space-y-1.5">
-              {module.overview.whatItProduces.map((item) => (
+              {module.overview.whatItProduces.map((item, idx) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-ink-secondary">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
-                  <span>{item}</span>
+                  <span>{renderInline(item, `prod-${idx}`)}</span>
                 </li>
               ))}
             </ul>
@@ -269,10 +270,10 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
               Why It&rsquo;s Helpful
             </h3>
             <ul className="mt-2 space-y-1.5">
-              {module.overview.whyItHelps.map((item) => (
+              {module.overview.whyItHelps.map((item, idx) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-ink-secondary">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-2" />
-                  <span>{item}</span>
+                  <span>{renderInline(item, `why-${idx}`)}</span>
                 </li>
               ))}
             </ul>
@@ -283,8 +284,8 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
               How It&rsquo;s Done
             </h3>
             <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-sm text-ink-secondary">
-              {module.overview.howItIsDone.map((item) => (
-                <li key={item}>{item}</li>
+              {module.overview.howItIsDone.map((item, idx) => (
+                <li key={item}>{renderInline(item, `how-${idx}`)}</li>
               ))}
             </ol>
           </div>
@@ -310,16 +311,16 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
               className="scroll-mt-32 rounded-2xl border border-border bg-surface p-6 shadow-sm"
             >
               <h3 className="text-lg font-bold tracking-tight text-ink">{sec.heading}</h3>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-                {sec.content}
-              </p>
+              <div className="mt-3">
+                <MarkdownRenderer content={sec.content} />
+              </div>
 
               {sec.keyPoints && sec.keyPoints.length > 0 ? (
                 <ul className="mt-4 space-y-2 rounded-xl border border-border bg-surface-subtle/60 p-4">
-                  {sec.keyPoints.map((kp) => (
+                  {sec.keyPoints.map((kp, kpIdx) => (
                     <li key={kp} className="flex items-start gap-2.5 text-sm text-ink-secondary">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                      <span>{kp}</span>
+                      <span>{renderInline(kp, `${sec.id}-kp-${kpIdx}`)}</span>
                     </li>
                   ))}
                 </ul>
@@ -330,9 +331,9 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
                   <table className="w-full border-collapse text-left text-xs sm:text-sm">
                     <thead className="bg-surface-subtle text-ink">
                       <tr>
-                        {sec.table.headers.map((header) => (
+                        {sec.table.headers.map((header, hIdx) => (
                           <th key={header} className="border-b border-border px-4 py-2.5 font-semibold">
-                            {header}
+                            {renderInline(header, `${sec.id}-th-${hIdx}`)}
                           </th>
                         ))}
                       </tr>
@@ -342,7 +343,7 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
                         <tr key={rowIdx} className="hover:bg-surface-subtle/40">
                           {row.map((cell, cellIdx) => (
                             <td key={cellIdx} className="px-4 py-2.5 align-top">
-                              {cell}
+                              {renderInline(cell, `${sec.id}-td-${rowIdx}-${cellIdx}`)}
                             </td>
                           ))}
                         </tr>
@@ -358,7 +359,7 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
                     {CALLOUT_LABEL[sec.callout.type]}: {sec.callout.title}
                   </div>
                   <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                    {sec.callout.body}
+                    {renderInline(sec.callout.body, `${sec.id}-callout`)}
                   </p>
                 </div>
               ) : null}
@@ -400,14 +401,17 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
           {module.repoExamples.map((ex, idx) => (
             <div key={`${ex.repoPath}-${idx}`} className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
               <h3 className="text-base font-bold text-ink">{ex.title}</h3>
-              <p className="mt-1.5 text-sm text-ink-secondary">{ex.description}</p>
+              <p className="mt-1.5 text-sm text-ink-secondary">
+                {renderInline(ex.description, `ex-desc-${idx}`)}
+              </p>
               <CodeBlock
                 badge={ex.repoPath}
                 language={ex.language}
                 code={ex.code}
               />
               <div className="rounded-xl border border-border bg-accent-soft/50 px-4 py-3 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                <strong className="text-accent">Key Takeaway:</strong> {ex.takeaway}
+                <strong className="text-accent">Key Takeaway:</strong>{' '}
+                {renderInline(ex.takeaway, `ex-takeaway-${idx}`)}
               </div>
             </div>
           ))}
@@ -427,11 +431,11 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
             {module.phoenixGuide.title}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-            {module.phoenixGuide.description}
+            {renderInline(module.phoenixGuide.description, 'phoenix-desc')}
           </p>
           <div className="mt-4 rounded-xl border border-border bg-surface-subtle p-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">
             <strong className="text-ink">Why Phoenix here?</strong>{' '}
-            {module.phoenixGuide.whyPhoenixHere}
+            {renderInline(module.phoenixGuide.whyPhoenixHere, 'phoenix-why')}
           </div>
 
           <div className="mt-6 space-y-5">
@@ -446,9 +450,9 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
                   </span>
                   <div className="min-w-0 flex-1">
                     <h3 className="text-base font-bold text-ink">{step.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                      {step.instruction}
-                    </p>
+                    <div className="mt-1.5">
+                      <MarkdownRenderer content={step.instruction} />
+                    </div>
                     {step.code ? (
                       <CodeBlock
                         language={step.language ?? 'python'}
@@ -457,7 +461,8 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
                     ) : null}
                     {step.uiTip ? (
                       <div className="mt-3 rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs text-ink-secondary">
-                        <strong className="text-accent-2">Phoenix UI Tip:</strong> {step.uiTip}
+                        <strong className="text-accent-2">Phoenix UI Tip:</strong>{' '}
+                        {renderInline(step.uiTip, `phoenix-tip-${step.stepNumber}`)}
                       </div>
                     ) : null}
                   </div>
@@ -542,7 +547,7 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
                         checked ? 'text-muted line-through' : 'text-ink-secondary'
                       }`}
                     >
-                      {item}
+                      {renderInline(item, `chk-${idx}`)}
                     </span>
                   </label>
                 </li>
@@ -557,30 +562,30 @@ export function EvalModulePage({ module, prevModule, nextModule }: EvalModulePag
         <div className="rounded-2xl border border-border bg-surface p-6">
           <h2 className="text-xl font-bold tracking-tight text-ink">Module Summary</h2>
           <ul className="mt-3 space-y-2">
-            {module.summary.bullets.map((bullet) => (
+            {module.summary.bullets.map((bullet, bIdx) => (
               <li key={bullet} className="flex items-start gap-2.5 text-sm text-ink-secondary">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                <span>{bullet}</span>
+                <span>{renderInline(bullet, `sum-${bIdx}`)}</span>
               </li>
             ))}
           </ul>
           <div className="mt-5 rounded-xl border border-border bg-accent-soft/60 p-4 text-sm text-ink-secondary">
             <strong className="text-accent">Bridge to Next Module:</strong>{' '}
-            {module.summary.nextModuleBridge}
+            {renderInline(module.summary.nextModuleBridge, 'sum-bridge')}
           </div>
         </div>
 
         <div className="rounded-2xl border border-border bg-surface p-6">
           <h2 className="text-xl font-bold tracking-tight text-ink">Quick Learns</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {module.quickLearns.map((ql) => (
+            {module.quickLearns.map((ql, qlIdx) => (
               <div
                 key={ql.term}
                 className="rounded-xl border border-border bg-surface-subtle/60 p-4"
               >
                 <div className="text-sm font-bold text-ink">{ql.term}</div>
                 <p className="mt-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                  {ql.takeaway}
+                  {renderInline(ql.takeaway, `ql-${qlIdx}`)}
                 </p>
               </div>
             ))}
