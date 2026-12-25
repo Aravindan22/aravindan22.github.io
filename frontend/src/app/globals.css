@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-subtle: #f0f4f8;
+  --accent: #1e3a5f;
+  --accent-2: #2b6cb0;
+  --accent-soft: #e6eff8;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #55657a;
+  --border: #d9e2ec;
+  --border-strong: #cbd5e1;
+  --success: #0f766e;
+  --success-soft: #e6f4f1;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(30, 58, 95, 0.08);
+}
+
+[data-theme='dark'] {
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-subtle: #16223a;
+  --accent: #7cb3f0;
+  --accent-2: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --success: #5eead4;
+  --success-soft: rgba(45, 212, 191, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --code-bg: #070c17;
+  --code-text: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* Formatted Q&A HTML answers (FastAPI) */
+.qa-html {
+  color: var(--text-secondary);
+  font-size: 0.925rem;
+  line-height: 1.7;
+}
+
+.qa-html p {
+  margin-bottom: 0.75rem;
+}
+
+.qa-html p:last-child {
+  margin-bottom: 0;
+}
+
+.qa-html strong,
+.qa-html b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.qa-html ul,
+.qa-html ol {
+  margin: 0.5rem 0 0.85rem 1.25rem;
+}
+
+.qa-html ul {
+  list-style-type: disc;
+}
+
+.qa-html ol {
+  list-style-type: decimal;
+}
+
+.qa-html li {
+  margin-bottom: 0.3rem;
+}
+
+.qa-html pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  margin: 0.75rem 0;
+}
+
+.qa-html code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+}
+
+.qa-html :not(pre) > code {
+  background: var(--surface-subtle);
+  color: var(--accent);
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--border);
+}
+
+.qa-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.qa-html th,
+.qa-html td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.qa-html th {
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.qa-html blockquote {
+  border-left: 3px solid var(--accent-2);
+  padding: 0.4rem 0.9rem;
+  margin: 0.75rem 0;
+  background: var(--accent-soft);
+  border-radius: 0 0.4rem 0.4rem 0;
+  color: var(--text-secondary);
+}
+
+.qa-html h3,
+.qa-html h4 {
+  color: var(--text);
+  font-weight: 600;
+  margin: 0.9rem 0 0.4rem;
+}
+
+.qa-html a {
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Nice minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}

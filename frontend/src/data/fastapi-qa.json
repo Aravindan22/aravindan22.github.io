@@ -1,0 +1,1373 @@
+{
+  "total": 120,
+  "sections": [
+    {
+      "id": "basics",
+      "label": "Basics",
+      "color": "#fde68a",
+      "count": 21
+    },
+    {
+      "id": "core",
+      "label": "Core Fundamentals",
+      "color": "#5eead4",
+      "count": 18
+    },
+    {
+      "id": "async",
+      "label": "Async & Concurrency",
+      "color": "#f97316",
+      "count": 14
+    },
+    {
+      "id": "security",
+      "label": "Security & Auth",
+      "color": "#a78bfa",
+      "count": 14
+    },
+    {
+      "id": "database",
+      "label": "Database & ORM",
+      "color": "#34d399",
+      "count": 12
+    },
+    {
+      "id": "performance",
+      "label": "Performance & Scaling",
+      "color": "#fb923c",
+      "count": 14
+    },
+    {
+      "id": "testing",
+      "label": "Testing & Quality",
+      "color": "#f472b6",
+      "count": 12
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture & Patterns",
+      "color": "#60a5fa",
+      "count": 15
+    }
+  ],
+  "items": [
+    {
+      "id": "basics-1",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is FastAPI and what makes it different from other Python web frameworks?",
+      "answerHtml": "<p>FastAPI is a modern, high-performance Python web framework for building APIs. It is built on top of <strong>Starlette</strong> (for ASGI/async) and <strong>Pydantic</strong> (for data validation).</p>\n<p><strong>Key differences from Flask/Django:</strong></p>\n<ul>\n<li>Native <code>async/await</code> support (ASGI-based, not WSGI)</li>\n<li>Automatic request validation using Python type hints</li>\n<li>Auto-generated OpenAPI docs (Swagger UI + ReDoc) out of the box</li>\n<li>One of the fastest Python frameworks — comparable to NodeJS and Go in benchmarks</li>\n<li>Built-in dependency injection system</li>\n</ul>\n<div class=\"tip-box\">FastAPI doesn't replace Django for full-stack apps — it's laser-focused on building APIs fast and correctly.</div>",
+      "tags": [
+        "basics",
+        "intro"
+      ]
+    },
+    {
+      "id": "basics-2",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you install FastAPI and run your first app?",
+      "answerHtml": "<pre><span class=\"cm\"># Install FastAPI and ASGI server</span>\npip install fastapi uvicorn\n\n<span class=\"cm\"># main.py</span>\n<span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> FastAPI\n\napp = FastAPI()\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">root</span>():\n    <span class=\"kw\">return</span> {<span class=\"str\">\"message\"</span>: <span class=\"str\">\"Hello, World!\"</span>}\n\n<span class=\"cm\"># Run the server</span>\nuvicorn main:app --reload</pre>\n<p><code>--reload</code> enables hot-reloading during development. Visit <code>http://127.0.0.1:8000/docs</code> to see the auto-generated Swagger UI.</p>",
+      "tags": [
+        "basics",
+        "setup"
+      ]
+    },
+    {
+      "id": "basics-3",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is a path operation and how do you define one in FastAPI?",
+      "answerHtml": "<p>A <strong>path operation</strong> is a function that handles a specific HTTP method + URL path combination. You define them using decorators.</p>\n<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items\"</span>)        <span class=\"cm\"># GET /items</span>\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/items\"</span>)       <span class=\"cm\"># POST /items</span>\n<span class=\"kw\">@app</span>.put(<span class=\"str\">\"/items/{id}\"</span>)   <span class=\"cm\"># PUT /items/42</span>\n<span class=\"kw\">@app</span>.delete(<span class=\"str\">\"/items/{id}\"</span>) <span class=\"cm\"># DELETE /items/42</span>\n<span class=\"kw\">@app</span>.patch(<span class=\"str\">\"/items/{id}\"</span>)  <span class=\"cm\"># PATCH /items/42</span>\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items/{item_id}\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">read_item</span>(item_id: int):\n    <span class=\"kw\">return</span> {<span class=\"str\">\"id\"</span>: item_id}</pre>\n<div class=\"tip-box\">FastAPI reads the function return value and converts it to JSON automatically using jsonable_encoder.</div>",
+      "tags": [
+        "basics",
+        "routing"
+      ]
+    },
+    {
+      "id": "basics-4",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What are path parameters and how do you declare them?",
+      "answerHtml": "<p>Path parameters are variable parts of the URL path, declared inside <code>{curly braces}</code> in the route and as function arguments.</p>\n<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/users/{user_id}\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">get_user</span>(user_id: int):   <span class=\"cm\"># int type → auto-validated</span>\n    <span class=\"kw\">return</span> {<span class=\"str\">\"user_id\"</span>: user_id}\n\n<span class=\"cm\"># With Enum for fixed values</span>\n<span class=\"kw\">from</span> enum <span class=\"kw\">import</span> Enum\n<span class=\"kw\">class</span> <span class=\"fn\">ModelName</span>(str, Enum):\n    alexnet = <span class=\"str\">\"alexnet\"</span>\n    resnet = <span class=\"str\">\"resnet\"</span>\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/models/{model}\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">get_model</span>(model: ModelName):\n    <span class=\"kw\">return</span> {<span class=\"str\">\"model\"</span>: model}</pre>\n<p>If the type is <code>int</code> and the client sends a string, FastAPI returns a 422 validation error automatically.</p>",
+      "tags": [
+        "basics",
+        "routing"
+      ]
+    },
+    {
+      "id": "basics-5",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What are query parameters and how are they different from path parameters?",
+      "answerHtml": "<p>Query parameters appear after the <code>?</code> in the URL (e.g. <code>/items?skip=0&limit=10</code>). In FastAPI, any function argument not in the path is treated as a query parameter.</p>\n<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">list_items</span>(skip: int = 0, limit: int = 10, q: str | <span class=\"kw\">None</span> = <span class=\"kw\">None</span>):\n    <span class=\"kw\">return</span> {<span class=\"str\">\"skip\"</span>: skip, <span class=\"str\">\"limit\"</span>: limit, <span class=\"str\">\"q\"</span>: q}\n\n<span class=\"cm\"># GET /items?skip=5&limit=20&q=shoe</span></pre>\n<p><strong>Difference:</strong> path params are required and part of the URL structure; query params are optional by default and come after <code>?</code>.</p>",
+      "tags": [
+        "basics",
+        "routing"
+      ]
+    },
+    {
+      "id": "basics-6",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you define a request body in FastAPI?",
+      "answerHtml": "<p>Declare a Pydantic model and use it as a parameter type. FastAPI reads it from the request body (JSON).</p>\n<pre><span class=\"kw\">from</span> pydantic <span class=\"kw\">import</span> BaseModel\n\n<span class=\"kw\">class</span> <span class=\"fn\">Item</span>(BaseModel):\n    name: str\n    price: float\n    is_offer: bool = <span class=\"kw\">False</span>   <span class=\"cm\"># optional with default</span>\n\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/items\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">create_item</span>(item: Item):\n    <span class=\"kw\">return</span> item</pre>\n<p>FastAPI automatically validates the JSON, converts types, and generates the request schema in OpenAPI docs. On validation failure, a 422 response is returned with field-level error details.</p>",
+      "tags": [
+        "basics",
+        "pydantic"
+      ]
+    },
+    {
+      "id": "basics-7",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is Pydantic and why does FastAPI use it?",
+      "answerHtml": "<p>Pydantic is a Python data validation library that uses type annotations to define and validate data structures. FastAPI uses it because:</p>\n<ul>\n<li>Validates and parses request data automatically</li>\n<li>Provides clear error messages with field-level detail</li>\n<li>Generates JSON Schema for OpenAPI documentation</li>\n<li>Converts data types (e.g. string <code>\"42\"</code> → int <code>42</code>)</li>\n<li>Pydantic v2 is extremely fast (Rust-based core)</li>\n</ul>\n<pre><span class=\"kw\">from</span> pydantic <span class=\"kw\">import</span> BaseModel, Field, EmailStr\n\n<span class=\"kw\">class</span> <span class=\"fn\">User</span>(BaseModel):\n    name: str = Field(min_length=2, max_length=50)\n    email: EmailStr\n    age: int = Field(ge=0, le=150)</pre>",
+      "tags": [
+        "basics",
+        "pydantic"
+      ]
+    },
+    {
+      "id": "basics-8",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you return different HTTP status codes in FastAPI?",
+      "answerHtml": "<pre><span class=\"cm\"># Default status code in decorator</span>\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/items\"</span>, status_code=201)\n<span class=\"kw\">def</span> <span class=\"fn\">create_item</span>(item: Item):\n    <span class=\"kw\">return</span> item\n\n<span class=\"cm\"># Use HTTP status constants for readability</span>\n<span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> status\n\n<span class=\"kw\">@app</span>.delete(<span class=\"str\">\"/items/{id}\"</span>, status_code=status.HTTP_204_NO_CONTENT)\n<span class=\"kw\">def</span> <span class=\"fn\">delete_item</span>(id: int):\n    <span class=\"kw\">return None</span></pre>\n<p>Common codes: 200 (OK), 201 (Created), 204 (No Content), 400 (Bad Request), 401 (Unauthorized), 403 (Forbidden), 404 (Not Found), 422 (Validation Error), 500 (Server Error).</p>",
+      "tags": [
+        "basics",
+        "http"
+      ]
+    },
+    {
+      "id": "basics-9",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you raise HTTP errors in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> HTTPException\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items/{item_id}\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">get_item</span>(item_id: int):\n    item = db.get(item_id)\n    <span class=\"kw\">if not</span> item:\n        <span class=\"kw\">raise</span> HTTPException(\n            status_code=404,\n            detail=<span class=\"str\">\"Item not found\"</span>\n        )\n    <span class=\"kw\">return</span> item\n\n<span class=\"cm\"># With custom headers</span>\n<span class=\"kw\">raise</span> HTTPException(\n    status_code=403,\n    detail=<span class=\"str\">\"Access denied\"</span>,\n    headers={<span class=\"str\">\"X-Error\"</span>: <span class=\"str\">\"insufficient-permissions\"</span>}\n)</pre>\n<div class=\"tip-box\">HTTPException is the standard way to return error responses. The detail field can be any JSON-serializable value — a string, dict, or list.</div>",
+      "tags": [
+        "basics",
+        "error-handling"
+      ]
+    },
+    {
+      "id": "basics-10",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is the purpose of `response_model` in FastAPI?",
+      "answerHtml": "<p><code>response_model</code> controls what data is returned to the client. It filters the output through a Pydantic model, stripping any fields not defined in it — useful for hiding internal fields like passwords.</p>\n<pre><span class=\"kw\">class</span> <span class=\"fn\">UserIn</span>(BaseModel):\n    username: str; password: str\n\n<span class=\"kw\">class</span> <span class=\"fn\">UserOut</span>(BaseModel):\n    username: str           <span class=\"cm\"># no password field</span>\n\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/users\"</span>, response_model=UserOut)\n<span class=\"kw\">def</span> <span class=\"fn\">create_user</span>(user: UserIn):\n    return user  <span class=\"cm\"># password is stripped from response</span></pre>\n<div class=\"warn-box\">Always use response_model when returning DB models that contain sensitive fields — don't rely on \"not using\" the field in your return value.</div>",
+      "tags": [
+        "basics",
+        "response"
+      ]
+    },
+    {
+      "id": "basics-11",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you add metadata like title, description, and version to a FastAPI app?",
+      "answerHtml": "<pre>app = FastAPI(\n    title=<span class=\"str\">\"My Awesome API\"</span>,\n    description=<span class=\"str\">\"\"\"\n## My API\n\nThis API does **amazing things**.\n    \"\"\"</span>,\n    version=<span class=\"str\">\"1.0.0\"</span>,\n    contact={\n        <span class=\"str\">\"name\"</span>: <span class=\"str\">\"Dev Team\"</span>,\n        <span class=\"str\">\"email\"</span>: <span class=\"str\">\"dev@example.com\"</span>\n    },\n    license_info={<span class=\"str\">\"name\"</span>: <span class=\"str\">\"MIT\"</span>},\n    docs_url=<span class=\"str\">\"/docs\"</span>,\n    redoc_url=<span class=\"str\">\"/redoc\"</span>\n)</pre>\n<p>The description supports Markdown. This metadata appears in the Swagger UI header and in the OpenAPI JSON spec.</p>",
+      "tags": [
+        "basics",
+        "openapi"
+      ]
+    },
+    {
+      "id": "basics-12",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is a Pydantic `Field` and how do you use it for validation?",
+      "answerHtml": "<p><code>Field</code> adds extra validation rules and metadata to Pydantic model fields.</p>\n<pre><span class=\"kw\">from</span> pydantic <span class=\"kw\">import</span> BaseModel, Field\n\n<span class=\"kw\">class</span> <span class=\"fn\">Product</span>(BaseModel):\n    name: str = Field(\n        min_length=1,\n        max_length=100,\n        description=<span class=\"str\">\"Product name\"</span>,\n        example=<span class=\"str\">\"Laptop\"</span>\n    )\n    price: float = Field(gt=0, description=<span class=\"str\">\"Must be positive\"</span>)\n    quantity: int = Field(ge=0, le=1000, default=0)\n    sku: str = Field(pattern=<span class=\"str\">r\"^[A-Z]{2}d{4}$\"</span>)</pre>\n<p>Common validators: <code>gt</code> (greater than), <code>ge</code> (≥), <code>lt</code> (less than), <code>le</code> (≤), <code>min_length</code>, <code>max_length</code>, <code>pattern</code>.</p>",
+      "tags": [
+        "basics",
+        "pydantic"
+      ]
+    },
+    {
+      "id": "basics-13",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you use query parameters with validation in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> Query\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/search\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">search</span>(\n    q: str = Query(min_length=3, max_length=50),\n    limit: int = Query(default=10, ge=1, le=100),\n    tags: list[str] = Query(default=[])\n):\n    <span class=\"kw\">return</span> {<span class=\"str\">\"q\"</span>: q, <span class=\"str\">\"limit\"</span>: limit, <span class=\"str\">\"tags\"</span>: tags}\n\n<span class=\"cm\"># GET /search?q=shoe&tags=red&tags=blue</span>\n<span class=\"cm\"># tags = [\"red\", \"blue\"]  — multi-value query params</span></pre>\n<div class=\"tip-box\">Use <code>Query(...)</code> with <code>...</code> (Ellipsis) as the default to make a query parameter required with no default value.</div>",
+      "tags": [
+        "basics",
+        "validation"
+      ]
+    },
+    {
+      "id": "basics-14",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is the difference between `Query`, `Path`, `Body`, and `Header` in FastAPI?",
+      "answerHtml": "<p>These are FastAPI's parameter declaration functions — they tell FastAPI where to read the value from and let you add validation metadata.</p>\n<ul>\n<li><code>Query()</code>: value comes from URL query string (<code>?key=val</code>)</li>\n<li><code>Path()</code>: value comes from URL path (<code>/items/{id}</code>)</li>\n<li><code>Body()</code>: value comes from the request body (JSON)</li>\n<li><code>Header()</code>: value comes from an HTTP header</li>\n<li><code>Cookie()</code>: value comes from a cookie</li>\n</ul>\n<pre><span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> Path, Query, Header\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items/{id}\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">read</span>(\n    id: int = Path(ge=1),\n    q: str | <span class=\"kw\">None</span> = Query(<span class=\"kw\">None</span>),\n    x_token: str = Header(...)\n): ...</pre>",
+      "tags": [
+        "basics",
+        "parameters"
+      ]
+    },
+    {
+      "id": "basics-15",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you read headers and cookies in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> Header, Cookie\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">read_items</span>(\n    user_agent: str | <span class=\"kw\">None</span> = Header(<span class=\"kw\">None</span>),\n    x_token: str = Header(...),           <span class=\"cm\"># required header</span>\n    session_id: str | <span class=\"kw\">None</span> = Cookie(<span class=\"kw\">None</span>)\n):\n    <span class=\"kw\">return</span> {<span class=\"str\">\"user_agent\"</span>: user_agent, <span class=\"str\">\"session\"</span>: session_id}</pre>\n<p>FastAPI automatically converts header names: <code>user_agent</code> → reads <code>User-Agent</code> header (underscores become hyphens, case-insensitive). Custom headers like <code>X-Token</code> are declared as <code>x_token</code>.</p>",
+      "tags": [
+        "basics",
+        "http"
+      ]
+    },
+    {
+      "id": "basics-16",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you set response headers and cookies in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi import Response\n<span class=\"kw\">from</span> fastapi.responses <span class=\"kw\">import</span> JSONResponse\n\n<span class=\"cm\"># Method 1: inject Response object</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">get_items</span>(response: Response):\n    response.headers[<span class=\"str\">\"X-Custom-Header\"</span>] = <span class=\"str\">\"value\"</span>\n    response.set_cookie(key=<span class=\"str\">\"session\"</span>, value=<span class=\"str\">\"abc123\"</span>, httponly=<span class=\"kw\">True</span>)\n    <span class=\"kw\">return</span> [<span class=\"str\">\"item1\"</span>, <span class=\"str\">\"item2\"</span>]\n\n<span class=\"cm\"># Method 2: return JSONResponse directly</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/login\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">login</span>():\n    r = JSONResponse(content={<span class=\"str\">\"ok\"</span>: <span class=\"kw\">True</span>})\n    r.set_cookie(key=<span class=\"str\">\"token\"</span>, value=<span class=\"str\">\"xyz\"</span>, httponly=<span class=\"kw\">True</span>, secure=<span class=\"kw\">True</span>)\n    <span class=\"kw\">return</span> r</pre>",
+      "tags": [
+        "basics",
+        "response"
+      ]
+    },
+    {
+      "id": "basics-17",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How does FastAPI handle automatic data type conversion?",
+      "answerHtml": "<p>FastAPI uses Pydantic to coerce and validate incoming data. String inputs are converted to the declared type when safe:</p>\n<ul>\n<li>URL path <code>/items/42</code> → <code>item_id: int</code> receives <code>42</code> (not <code>\"42\"</code>)</li>\n<li>Query <code>?active=true</code> → <code>active: bool</code> receives <code>True</code></li>\n<li>Body <code>{\"price\": \"9.99\"}</code> → <code>price: float</code> receives <code>9.99</code></li>\n</ul>\n<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items/{id}\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">get_item</span>(id: int, active: bool = <span class=\"kw\">True</span>):\n    <span class=\"cm\"># id is guaranteed to be an int</span>\n    <span class=\"cm\"># active converts \"1\",\"true\",\"on\",\"yes\" → True</span>\n    ...</pre>\n<div class=\"tip-box\">If conversion fails (e.g. \"/items/abc\" with int type), FastAPI returns 422 Unprocessable Entity with a clear error message automatically.</div>",
+      "tags": [
+        "basics",
+        "validation"
+      ]
+    },
+    {
+      "id": "basics-18",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is `uvicorn` and what is its role with FastAPI?",
+      "answerHtml": "<p>Uvicorn is an <strong>ASGI server</strong> — it's the runtime that serves your FastAPI application. FastAPI defines your routes and logic; Uvicorn listens for HTTP connections and invokes the ASGI app.</p>\n<pre><span class=\"cm\"># Development</span>\nuvicorn main:app --reload --host 0.0.0.0 --port 8000\n\n<span class=\"cm\"># Production (with Gunicorn managing workers)</span>\ngunicorn main:app -k uvicorn.workers.UvicornWorker -w 4</pre>\n<p><strong>Other ASGI servers:</strong> Hypercorn (HTTP/2 support), Daphne (Django Channels). Uvicorn is the most commonly used with FastAPI and is maintained by the same team as Starlette.</p>",
+      "tags": [
+        "basics",
+        "setup"
+      ]
+    },
+    {
+      "id": "basics-19",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How does FastAPI automatically generate API documentation?",
+      "answerHtml": "<p>FastAPI inspects your route decorators, type hints, Pydantic models, and docstrings at app startup to build an OpenAPI 3.x specification automatically.</p>\n<ul>\n<li><strong>Swagger UI</strong> → <code>/docs</code> — interactive, lets you test endpoints directly from the browser</li>\n<li><strong>ReDoc</strong> → <code>/redoc</code> — cleaner read-only documentation</li>\n<li><strong>Raw JSON spec</strong> → <code>/openapi.json</code></li>\n</ul>\n<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items/{id}\"</span>, summary=<span class=\"str\">\"Get an item\"</span>, tags=[<span class=\"str\">\"items\"</span>])\n<span class=\"kw\">def</span> <span class=\"fn\">get_item</span>(id: int):\n    <span class=\"str\">\"\"\"\n    Retrieve a single item by ID.\n\n    - **id**: unique item identifier\n    \"\"\"</span>\n    ...</pre>\n<div class=\"tip-box\">The docstring is used as the description in Swagger UI and supports Markdown formatting.</div>",
+      "tags": [
+        "basics",
+        "openapi"
+      ]
+    },
+    {
+      "id": "basics-20",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "How do you use `startup` and `shutdown` events in FastAPI?",
+      "answerHtml": "<pre><span class=\"cm\"># Modern approach: lifespan context manager (recommended)</span>\n<span class=\"kw\">from</span> contextlib <span class=\"kw\">import</span> asynccontextmanager\n\n<span class=\"kw\">@asynccontextmanager</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">lifespan</span>(app: FastAPI):\n    <span class=\"cm\"># Startup: runs before app starts</span>\n    <span class=\"kw\">await</span> database.connect()\n    <span class=\"kw\">yield</span>\n    <span class=\"cm\"># Shutdown: runs when app stops</span>\n    <span class=\"kw\">await</span> database.disconnect()\n\napp = FastAPI(lifespan=lifespan)\n\n<span class=\"cm\"># Old approach (still works)</span>\n<span class=\"kw\">@app</span>.on_event(<span class=\"str\">\"startup\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">startup</span>(): <span class=\"kw\">await</span> database.connect()\n\n<span class=\"kw\">@app</span>.on_event(<span class=\"str\">\"shutdown\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">shutdown</span>(): <span class=\"kw\">await</span> database.disconnect()</pre>",
+      "tags": [
+        "basics",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "basics-21",
+      "section": "basics",
+      "sectionLabel": "Basics",
+      "question": "What is middleware in FastAPI and how do you add it?",
+      "answerHtml": "<p>Middleware is a function that runs on every request before it reaches a route handler, and on every response before it's sent. Used for logging, auth, CORS, compression, etc.</p>\n<pre><span class=\"kw\">import</span> time\n<span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> Request\n\n<span class=\"kw\">@app</span>.middleware(<span class=\"str\">\"http\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">log_requests</span>(request: Request, call_next):\n    start = time.time()\n    response = <span class=\"kw\">await</span> call_next(request)   <span class=\"cm\"># call the route handler</span>\n    duration = time.time() - start\n    response.headers[<span class=\"str\">\"X-Process-Time\"</span>] = str(duration)\n    <span class=\"kw\">return</span> response\n\n<span class=\"cm\"># Add pre-built middleware</span>\n<span class=\"kw\">from</span> fastapi.middleware.cors <span class=\"kw\">import</span> CORSMiddleware\napp.add_middleware(CORSMiddleware, allow_origins=[<span class=\"str\">\"*\"</span>])</pre>",
+      "tags": [
+        "basics",
+        "middleware"
+      ]
+    },
+    {
+      "id": "core-1",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How does FastAPI leverage Python type hints, and what advantages does this provide over Flask or Django REST Framework?",
+      "answerHtml": "FastAPI uses Python's type hint system (PEP 484) as first-class citizens — not just for IDE completion, but as the actual runtime contract for request validation, serialization, and OpenAPI generation.\n\n<p>When you annotate a path parameter as <code>user_id: int</code>, FastAPI uses Pydantic under the hood to coerce and validate it at runtime. Flask and DRF require explicit serializer/form classes separate from your function signature.</p>\n<p><strong>Advantages:</strong></p>\n<ul>\n<li>Single source of truth — types drive validation, docs, and editor support simultaneously</li>\n<li>Zero boilerplate validation code for common cases</li>\n<li>Automatic OpenAPI spec with accurate schema types</li>\n<li>Pydantic v2 uses Rust-compiled core, making validation extremely fast</li>\n</ul>\n<pre><span class=\"cm\"># FastAPI — type hints ARE the contract</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">get_user</span>(user_id: int, active: bool = <span class=\"kw\">True</span>):\n    ...\n\n<span class=\"cm\"># Flask — manual validation needed</span>\n<span class=\"kw\">def</span> <span class=\"fn\">get_user</span>():\n    user_id = request.args.get(<span class=\"str\">'user_id'</span>, type=int)\n    <span class=\"kw\">if</span> user_id <span class=\"kw\">is None</span>: abort(422)</pre>\n<div class=\"tip-box\">DRF's serializers are powerful but verbose — FastAPI collapses the serializer + view layers into one type-annotated function.</div>",
+      "tags": [
+        "architecture",
+        "typing"
+      ]
+    },
+    {
+      "id": "core-2",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "Explain the ASGI vs WSGI distinction and why FastAPI is built on ASGI.",
+      "answerHtml": "<p><strong>WSGI</strong> (Web Server Gateway Interface) is synchronous — one request ties up one thread/process. Django and Flask use it. <strong>ASGI</strong> (Asynchronous Server Gateway Interface) is async-first: a single process can handle thousands of concurrent connections via an event loop.</p>\n<p>FastAPI is built on Starlette which is ASGI-native. This enables:</p>\n<ul>\n<li>Native <code>async/await</code> route handlers with no thread overhead</li>\n<li>WebSocket support as a first-class feature</li>\n<li>HTTP/2 and Server-Sent Events</li>\n<li>Long-lived connections (chat, streaming) without blocking</li>\n</ul>\n<pre><span class=\"cm\"># ASGI app signature</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">app</span>(scope, receive, send):\n    <span class=\"cm\"># scope: request metadata</span>\n    <span class=\"cm\"># receive: async callable to get body</span>\n    <span class=\"cm\"># send: async callable to send response</span></pre>\n<div class=\"tip-box\">Uvicorn is the ASGI server; Gunicorn manages worker processes. Together: gunicorn -w 4 -k uvicorn.workers.UvicornWorker main:app</div>",
+      "tags": [
+        "async",
+        "architecture"
+      ]
+    },
+    {
+      "id": "core-3",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How does FastAPI's dependency injection system work? Walk me through the lifecycle of a dependency.",
+      "answerHtml": "<p>FastAPI's DI resolves the dependency graph at startup and injects resolved values into your route handlers. Dependencies are declared using <code>Depends()</code>.</p>\n<p><strong>Lifecycle:</strong></p>\n<ul>\n<li>Request comes in → FastAPI inspects function signature</li>\n<li>Finds <code>Depends(get_db)</code> → calls <code>get_db()</code> (which may itself have dependencies)</li>\n<li>If generator (<code>yield</code>): runs pre-yield code, injects value, runs post-yield after response</li>\n<li>Result is cached per-request by default (<code>use_cache=True</code>)</li>\n</ul>\n<pre><span class=\"kw\">async def</span> <span class=\"fn\">get_db</span>():\n    db = SessionLocal()\n    <span class=\"kw\">try</span>:\n        <span class=\"kw\">yield</span> db      <span class=\"cm\"># injected here</span>\n    <span class=\"kw\">finally</span>:\n        db.close()   <span class=\"cm\"># runs after response</span>\n\n<span class=\"kw\">async def</span> <span class=\"fn\">get_user</span>(db = Depends(get_db)):\n    ...</pre>\n<div class=\"tip-box\">Dependencies can be nested — get_current_user can depend on get_db. FastAPI resolves them as a DAG.</div>",
+      "tags": [
+        "DI",
+        "design"
+      ]
+    },
+    {
+      "id": "core-4",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "What is Starlette and what does FastAPI inherit from it?",
+      "answerHtml": "<p>Starlette is a lightweight ASGI framework by Encode. FastAPI is literally a subclass of Starlette's <code>Starlette</code> app — it inherits routing, middleware, WebSockets, background tasks, static files, test client, and exception handling.</p>\n<p>FastAPI adds on top: Pydantic integration, automatic OpenAPI, the DI system, and type-driven request/response handling.</p>\n<p>You can use Starlette directly for a leaner API but lose all the type-driven machinery. In practice, Starlette is useful for non-HTTP handlers (WebSockets, raw ASGI mounts) within a FastAPI app.</p>",
+      "tags": [
+        "internals"
+      ]
+    },
+    {
+      "id": "core-5",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "Explain the role of Pydantic in FastAPI. What happens internally when a request body is validated?",
+      "answerHtml": "<p>Pydantic models define the shape, types, and constraints of request/response data. FastAPI uses them for deserialization, validation, and OpenAPI schema generation.</p>\n<p><strong>Internal flow for request body:</strong></p>\n<ul>\n<li>FastAPI reads raw JSON bytes from the request</li>\n<li>Passes to <code>Model.model_validate()</code> (v2) or <code>Model.parse_obj()</code> (v1)</li>\n<li>Pydantic v2 compiles validators to a Rust core at class-definition time</li>\n<li>On validation error → 422 Unprocessable Entity with field-level error detail</li>\n<li>On success → typed Python object passed to your handler</li>\n</ul>\n<pre><span class=\"kw\">class</span> <span class=\"fn\">Item</span>(BaseModel):\n    name: str\n    price: float = Field(gt=0)\n    tags: list[str] = []\n\n<span class=\"kw\">async def</span> <span class=\"fn\">create_item</span>(item: Item):  <span class=\"cm\"># body auto-validated</span>\n    ...</pre>\n<div class=\"tip-box\">With Pydantic v2, model compilation is ~5-50x faster than v1 due to the pydantic-core Rust extension.</div>",
+      "tags": [
+        "pydantic",
+        "validation"
+      ]
+    },
+    {
+      "id": "core-6",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How does FastAPI generate OpenAPI specs automatically?",
+      "answerHtml": "<p>At startup, FastAPI iterates all registered routes, inspects their signature type hints, Pydantic models, response_model, status_code, tags, and docstrings to build a JSON Schema / OpenAPI 3.x document.</p>\n<ul>\n<li>Path/query/body parameters → inferred from signature annotations</li>\n<li>Request body schema → from Pydantic model's <code>.schema()</code></li>\n<li>Response schema → from <code>response_model</code></li>\n<li>Served at <code>/openapi.json</code>, visualized at <code>/docs</code> (Swagger) and <code>/redoc</code></li>\n</ul>\n<p>You can customize: <code>FastAPI(openapi_tags=[...], docs_url=\"/api/docs\", openapi_url=\"/api/openapi.json\")</code>, or override <code>app.openapi()</code> for full control.</p>",
+      "tags": [
+        "openapi",
+        "docs"
+      ]
+    },
+    {
+      "id": "core-7",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "What is the difference between `response_model` and annotating the return type directly?",
+      "answerHtml": "<p>Both control the output schema, but <code>response_model</code> is FastAPI's mechanism and takes precedence. Key differences:</p>\n<ul>\n<li><code>response_model=UserOut</code>: FastAPI filters/validates the actual return value through the model — sensitive fields not in UserOut are stripped</li>\n<li>Return type annotation <code>-> UserOut</code>: provides type hints for editors and mypy but FastAPI does NOT automatically filter through it (unless you set <code>response_model</code> explicitly)</li>\n</ul>\n<pre><span class=\"cm\"># response_model actively filters output</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">get_user</span>() -> UserDB:           <span class=\"cm\"># returns hashed_password</span>\n    ...\n<span class=\"cm\"># vs</span>\n<span class=\"kw\">@app.get</span>(<span class=\"str\">\"/user\"</span>, response_model=UserPublic): <span class=\"cm\"># strips hashed_password</span></pre>\n<div class=\"warn-box\">Never rely solely on return type annotation to prevent sensitive field leakage — always use response_model.</div>",
+      "tags": [
+        "response",
+        "typing"
+      ]
+    },
+    {
+      "id": "core-8",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "Explain `APIRouter` — how do you structure a large application using routers?",
+      "answerHtml": "<p><code>APIRouter</code> is FastAPI's modular routing system. You define routes in separate files/modules and include them in the main app.</p>\n<pre><span class=\"cm\"># routers/users.py</span>\nrouter = APIRouter(prefix=<span class=\"str\">\"/users\"</span>, tags=[<span class=\"str\">\"users\"</span>])\n\n<span class=\"kw\">@router</span>.get(<span class=\"str\">\"/{user_id}\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">get_user</span>(user_id: int): ...\n\n<span class=\"cm\"># main.py</span>\napp.include_router(router)\napp.include_router(admin_router, prefix=<span class=\"str\">\"/admin\"</span>, dependencies=[Depends(require_admin)])</pre>\n<p><strong>Limitations:</strong> Dependencies on <code>include_router</code> run for all routes in that router — you can't conditionally exclude them per-route without moving the dependency to the individual route.</p>",
+      "tags": [
+        "routing",
+        "architecture"
+      ]
+    },
+    {
+      "id": "core-9",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "What is `BackgroundTasks` in FastAPI and when should you use it vs Celery/ARQ?",
+      "answerHtml": "<p><code>BackgroundTasks</code> runs functions after the response is sent, in the same process/event loop. It's simple, no broker needed.</p>\n<pre><span class=\"kw\">async def</span> <span class=\"fn\">send_email</span>(bg: BackgroundTasks, email: str):\n    bg.add_task(send_email_task, email)\n    <span class=\"kw\">return</span> {<span class=\"str\">\"status\"</span>: <span class=\"str\">\"queued\"</span>}</pre>\n<p><strong>Use BackgroundTasks for:</strong> fire-and-forget logging, sending a single email, lightweight non-critical tasks.</p>\n<p><strong>Use Celery/ARQ for:</strong> tasks that must survive server restarts, tasks needing retries/scheduling, high-volume distributed work, tasks > a few seconds, or tasks that need monitoring.</p>\n<div class=\"warn-box\">BackgroundTasks does NOT persist across crashes. If the server restarts mid-task, it's lost.</div>",
+      "tags": [
+        "async",
+        "tasks"
+      ]
+    },
+    {
+      "id": "core-10",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How do you handle file uploads in FastAPI? What's the difference between `File` and `UploadFile`?",
+      "answerHtml": "<p><code>File</code> reads the entire file into memory as <code>bytes</code>. <code>UploadFile</code> wraps a SpooledTemporaryFile — small files stay in memory, large ones spool to disk.</p>\n<pre><span class=\"kw\">async def</span> <span class=\"fn\">upload</span>(file: UploadFile = File(...)):\n    contents = <span class=\"kw\">await</span> file.read()\n    <span class=\"cm\"># file.filename, file.content_type available</span>\n    <span class=\"cm\"># for large files, use file.read(chunk_size)</span></pre>\n<p>For large file uploads, stream with <code>while chunk := await file.read(1024*64): ...</code> to avoid loading into memory. Use <code>aiofiles</code> for async disk writes.</p>",
+      "tags": [
+        "files",
+        "forms"
+      ]
+    },
+    {
+      "id": "core-11",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How does `Depends()` with `use_cache=True` vs `use_cache=False` work?",
+      "answerHtml": "<p>By default, <code>use_cache=True</code> means if the same dependency function is declared in multiple places within the same request, FastAPI only calls it once and reuses the result.</p>\n<pre><span class=\"kw\">async def</span> <span class=\"fn\">get_current_user</span>(token = Depends(decode_token)):\n    ...\n\n<span class=\"kw\">async def</span> <span class=\"fn\">endpoint</span>(\n    user1 = Depends(get_current_user),  <span class=\"cm\"># called once</span>\n    user2 = Depends(get_current_user),  <span class=\"cm\"># reuses cached result</span>\n): ...</pre>\n<p>Set <code>use_cache=False</code> when the dependency has side effects you need repeated (e.g., generating a unique request ID each time, or refreshing a non-deterministic token).</p>",
+      "tags": [
+        "DI",
+        "caching"
+      ]
+    },
+    {
+      "id": "core-12",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How do you dynamically return different HTTP status codes in FastAPI?",
+      "answerHtml": "<p>The <code>status_code</code> in the decorator is the default for the OpenAPI spec. To return different codes dynamically, use <code>Response</code> or <code>JSONResponse</code>:</p>\n<pre><span class=\"kw\">from</span> fastapi.responses <span class=\"kw\">import</span> JSONResponse\n\n<span class=\"kw\">async def</span> <span class=\"fn\">create_or_update</span>(item: Item):\n    existing = db.get(item.id)\n    <span class=\"kw\">if</span> existing:\n        db.update(item)\n        <span class=\"kw\">return</span> JSONResponse(content=item.dict(), status_code=200)\n    db.insert(item)\n    <span class=\"kw\">return</span> JSONResponse(content=item.dict(), status_code=201)</pre>\n<p>You can also inject <code>response: Response</code> as a parameter and set <code>response.status_code = 202</code> without changing the response body type.</p>",
+      "tags": [
+        "http",
+        "response"
+      ]
+    },
+    {
+      "id": "core-13",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "What is the Form data limitation when mixing with JSON body?",
+      "answerHtml": "<p>HTTP does not allow a single request to have both <code>Content-Type: application/json</code> AND <code>Content-Type: multipart/form-data</code> or <code>application/x-www-form-urlencoded</code>. FastAPI enforces this.</p>\n<p>If you need a file upload + structured data, encode the structured data as a JSON string field within the form, or use a multipart request where the JSON is one of the parts.</p>\n<div class=\"warn-box\">You cannot declare a Pydantic body model AND Form fields on the same endpoint — FastAPI will raise an error at startup.</div>",
+      "tags": [
+        "forms",
+        "http"
+      ]
+    },
+    {
+      "id": "core-14",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How does FastAPI handle Python's `Optional` type vs required fields in Pydantic models?",
+      "answerHtml": "<p>In Pydantic v2, <code>Optional[str]</code> means the field can be <code>None</code> but is still <strong>required</strong> unless you add a default. Common confusion:</p>\n<pre><span class=\"kw\">class</span> <span class=\"fn\">Model</span>(BaseModel):\n    a: Optional[str]          <span class=\"cm\"># required, but can be None</span>\n    b: Optional[str] = None   <span class=\"cm\"># optional, defaults to None</span>\n    c: str | None = None      <span class=\"cm\"># same as b, v2 style</span>\n    d: str                    <span class=\"cm\"># required, cannot be None</span></pre>\n<div class=\"tip-box\">In Pydantic v2, prefer <code>str | None = None</code> over <code>Optional[str] = None</code> for clarity. The behavior is identical but the new union syntax is more explicit.</div>",
+      "tags": [
+        "pydantic",
+        "typing"
+      ]
+    },
+    {
+      "id": "core-15",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How do you implement path operation ordering in FastAPI and why does it matter?",
+      "answerHtml": "<p>FastAPI evaluates routes in the order they are defined. More specific routes must come before general/wildcard ones.</p>\n<pre><span class=\"cm\"># WRONG — /users/me will be caught by /{user_id}</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/users/{user_id}\"</span>)\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/users/me\"</span>)       <span class=\"cm\"># never reached</span>\n\n<span class=\"cm\"># CORRECT</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/users/me\"</span>)       <span class=\"cm\"># specific first</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/users/{user_id}\"</span>)</pre>",
+      "tags": [
+        "routing"
+      ]
+    },
+    {
+      "id": "core-16",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How do you implement request/response serialization for complex nested Pydantic models?",
+      "answerHtml": "<p>Pydantic handles nested models natively. For responses, use <code>model.model_dump()</code> (v2) or <code>model.dict()</code> (v1) with options like <code>exclude_none</code>, <code>by_alias</code>.</p>\n<pre><span class=\"kw\">class</span> <span class=\"fn\">Address</span>(BaseModel):\n    city: str\n    country: str\n\n<span class=\"kw\">class</span> <span class=\"fn\">User</span>(BaseModel):\n    name: str\n    address: Address          <span class=\"cm\"># nested model</span>\n    friends: list[<span class=\"str\">'User'</span>]    <span class=\"cm\"># recursive — use model_rebuild()</span>\n\nUser.model_rebuild()          <span class=\"cm\"># resolve forward refs (v2)</span></pre>\n<p>For custom serialization logic, use <code>@field_serializer</code> (v2) or <code>@validator</code>/<code>json_encoders</code> (v1).</p>",
+      "tags": [
+        "pydantic",
+        "serialization"
+      ]
+    },
+    {
+      "id": "core-17",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "What are `include_in_schema`, `deprecated`, and `tags` in route definitions?",
+      "answerHtml": "<ul>\n<li><code>include_in_schema=False</code>: hides the route from OpenAPI docs (good for internal/health endpoints)</li>\n<li><code>deprecated=True</code>: marks the route as deprecated in Swagger UI with a visual indicator, without removing it</li>\n<li><code>tags=[\"users\"]</code>: groups routes in Swagger UI; also used to organize tag descriptions in the top-level openapi spec</li>\n</ul>\n<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/internal\"</span>, include_in_schema=<span class=\"kw\">False</span>)\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/old-endpoint\"</span>, deprecated=<span class=\"kw\">True</span>, tags=[<span class=\"str\">\"legacy\"</span>])</pre>",
+      "tags": [
+        "openapi",
+        "docs"
+      ]
+    },
+    {
+      "id": "core-18",
+      "section": "core",
+      "sectionLabel": "Core Fundamentals",
+      "question": "How do you implement OAuth2 Password flow in FastAPI from login to protected endpoint?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi.security <span class=\"kw\">import</span> OAuth2PasswordBearer, OAuth2PasswordRequestForm\n\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=<span class=\"str\">\"/token\"</span>)\n\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/token\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">login</span>(form: OAuth2PasswordRequestForm = Depends()):\n    user = authenticate(form.username, form.password)\n    token = create_jwt(user.id)\n    <span class=\"kw\">return</span> {<span class=\"str\">\"access_token\"</span>: token, <span class=\"str\">\"token_type\"</span>: <span class=\"str\">\"bearer\"</span>}\n\n<span class=\"kw\">async def</span> <span class=\"fn\">get_current_user</span>(token: str = Depends(oauth2_scheme)):\n    payload = verify_jwt(token)  <span class=\"cm\"># raises 401 on failure</span>\n    <span class=\"kw\">return</span> get_user(payload[<span class=\"str\">\"sub\"</span>])\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/me\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">profile</span>(user = Depends(get_current_user)):\n    <span class=\"kw\">return</span> user</pre>\n<p>This also wires up the \"Authorize\" button in Swagger UI automatically.</p>",
+      "tags": [
+        "auth",
+        "openapi"
+      ]
+    },
+    {
+      "id": "async-1",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "What is the difference between `async def` and `def` route handlers in FastAPI?",
+      "answerHtml": "<p><code>async def</code> routes run directly on the event loop. <code>def</code> (sync) routes are automatically run in a thread pool executor by FastAPI to avoid blocking the event loop.</p>\n<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/sync\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">sync_handler</span>():          <span class=\"cm\"># runs in threadpool</span>\n    time.sleep(1)             <span class=\"cm\"># blocking — OK here</span>\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/async\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">async_handler</span>():   <span class=\"cm\"># runs on event loop</span>\n    <span class=\"kw\">await</span> asyncio.sleep(1)   <span class=\"cm\"># non-blocking</span></pre>\n<div class=\"warn-box\">Never call blocking code (time.sleep, sync DB calls) inside an async def handler — it will freeze the event loop and hurt all concurrent requests.</div>",
+      "tags": [
+        "async",
+        "performance"
+      ]
+    },
+    {
+      "id": "async-2",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "What are the pitfalls of blocking the event loop in an async FastAPI handler?",
+      "answerHtml": "<p>The event loop is single-threaded. Any blocking call in an <code>async def</code> handler holds up ALL other requests until it completes.</p>\n<p><strong>Common blocking pitfalls:</strong></p>\n<ul>\n<li><code>requests.get()</code> — use <code>httpx.AsyncClient</code> instead</li>\n<li><code>time.sleep()</code> — use <code>await asyncio.sleep()</code></li>\n<li>Sync SQLAlchemy ORM calls — use async SQLAlchemy 2.0 or run in executor</li>\n<li>Heavy CPU computation — use <code>run_in_executor</code> or separate process pool</li>\n<li><code>open()</code> file I/O — use <code>aiofiles</code></li>\n</ul>\n<div class=\"tip-box\">Use the <code>asyncio-mode=auto</code> with pytest and block-detector libraries in CI to catch accidental blocking calls.</div>",
+      "tags": [
+        "async",
+        "pitfalls"
+      ]
+    },
+    {
+      "id": "async-3",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "Explain how FastAPI handles concurrent requests.",
+      "answerHtml": "<p>FastAPI uses Uvicorn (ASGI server) which runs an asyncio event loop per worker process. Each request is a coroutine. While one coroutine is awaiting I/O, the event loop runs other coroutines.</p>\n<ul>\n<li>Concurrency within one process: handled by asyncio (cooperative multitasking)</li>\n<li>Parallelism across CPU cores: handled by Gunicorn spawning multiple Uvicorn workers</li>\n<li>Sync routes: run in a thread pool (default 40 threads via <code>anyio.to_thread.run_sync</code>)</li>\n</ul>\n<p>For CPU-bound tasks, neither async nor threads help — use <code>ProcessPoolExecutor</code> or a task queue.</p>",
+      "tags": [
+        "async",
+        "concurrency"
+      ]
+    },
+    {
+      "id": "async-4",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "What is `anyio` and why does FastAPI/Starlette use it?",
+      "answerHtml": "<p><code>anyio</code> is an async compatibility layer that abstracts over <code>asyncio</code> and <code>trio</code>. Starlette uses it so applications are backend-agnostic.</p>\n<p>For FastAPI developers the practical implication: Starlette's <code>run_in_threadpool</code> uses <code>anyio.to_thread.run_sync</code>, which properly handles cancellation and doesn't leak threads. You get this for free when using <code>def</code> handlers.</p>\n<pre><span class=\"cm\"># Equivalent to how FastAPI runs sync handlers</span>\n<span class=\"kw\">import</span> anyio\nresult = <span class=\"kw\">await</span> anyio.to_thread.run_sync(sync_function, arg)</pre>",
+      "tags": [
+        "async",
+        "internals"
+      ]
+    },
+    {
+      "id": "async-5",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "How do you implement async streaming responses in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi.responses <span class=\"kw\">import</span> StreamingResponse\n<span class=\"kw\">import</span> asyncio\n\n<span class=\"kw\">async def</span> <span class=\"fn\">event_stream</span>():\n    <span class=\"kw\">for</span> i <span class=\"kw\">in</span> range(100):\n        <span class=\"kw\">yield</span> f<span class=\"str\">\"data: chunk {i}\n\n\"</span>\n        <span class=\"kw\">await</span> asyncio.sleep(0.1)\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/stream\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">stream</span>():\n    <span class=\"kw\">return</span> StreamingResponse(event_stream(), media_type=<span class=\"str\">\"text/event-stream\"</span>)</pre>\n<p>Use cases: LLM token streaming, large file downloads, real-time dashboards, log tailing. Set <code>X-Accel-Buffering: no</code> header when behind nginx to prevent response buffering.</p>",
+      "tags": [
+        "async",
+        "streaming"
+      ]
+    },
+    {
+      "id": "async-6",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "How do you implement WebSockets in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> WebSocket, WebSocketDisconnect\n\n<span class=\"kw\">@app</span>.websocket(<span class=\"str\">\"/ws/{client_id}\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">websocket_endpoint</span>(ws: WebSocket, client_id: int):\n    <span class=\"kw\">await</span> ws.accept()\n    <span class=\"kw\">try</span>:\n        <span class=\"kw\">while True</span>:\n            data = <span class=\"kw\">await</span> ws.receive_text()\n            <span class=\"kw\">await</span> ws.send_text(f<span class=\"str\">\"Echo: {data}\"</span>)\n    <span class=\"kw\">except</span> WebSocketDisconnect:\n        manager.disconnect(client_id)</pre>\n<p>For multi-server WebSocket broadcasting, you need a pub/sub backend (Redis Pub/Sub) since connections are per-process. A <code>ConnectionManager</code> class handles local connection state.</p>",
+      "tags": [
+        "websockets",
+        "async"
+      ]
+    },
+    {
+      "id": "async-7",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "What is `run_in_executor` and when is it appropriate in FastAPI?",
+      "answerHtml": "<p><code>loop.run_in_executor(executor, func, *args)</code> runs a synchronous function in a thread pool without blocking the event loop.</p>\n<pre><span class=\"kw\">import</span> asyncio\n\n<span class=\"kw\">async def</span> <span class=\"fn\">handler</span>():\n    loop = asyncio.get_event_loop()\n    result = <span class=\"kw\">await</span> loop.run_in_executor(\n        <span class=\"kw\">None</span>,            <span class=\"cm\"># None = default ThreadPoolExecutor</span>\n        sync_db_call,\n        user_id\n    )</pre>\n<p><strong>When to use:</strong> calling legacy sync libraries (old SQLAlchemy, some SDKs), CPU-light blocking I/O. Use <code>ProcessPoolExecutor</code> for CPU-heavy work. In FastAPI, simply using <code>def</code> instead of <code>async def</code> achieves the same thing automatically.</p>",
+      "tags": [
+        "async",
+        "threadpool"
+      ]
+    },
+    {
+      "id": "async-8",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "How does connection pooling interact with async in FastAPI?",
+      "answerHtml": "<p>Each async DB library (asyncpg, aiomysql, databases) maintains its own connection pool. Key settings:</p>\n<ul>\n<li><code>min_size</code>/<code>max_size</code>: minimum/maximum connections in pool</li>\n<li>Pool is shared across all coroutines — no per-thread overhead</li>\n<li>Max connections should match your DB server's limit / num workers</li>\n</ul>\n<pre><span class=\"cm\"># SQLAlchemy async engine</span>\nengine = create_async_engine(\n    DATABASE_URL,\n    pool_size=20,\n    max_overflow=10,\n    pool_pre_ping=<span class=\"kw\">True</span>     <span class=\"cm\"># validate connections on checkout</span>\n)</pre>\n<div class=\"tip-box\">With 4 Uvicorn workers × pool_size=20, you can create 80 DB connections. Make sure your DB accepts this many.</div>",
+      "tags": [
+        "async",
+        "database"
+      ]
+    },
+    {
+      "id": "async-9",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "Explain `asyncio.gather` vs `asyncio.create_task` in a FastAPI endpoint.",
+      "answerHtml": "<p><code>asyncio.gather(*coros)</code> runs coroutines concurrently and waits for all. <code>asyncio.create_task(coro)</code> schedules a coroutine immediately but doesn't wait — it runs in the background.</p>\n<pre><span class=\"cm\"># gather: concurrent fan-out, wait for all</span>\nuser, orders = <span class=\"kw\">await</span> asyncio.gather(\n    get_user(uid), get_orders(uid)\n)\n\n<span class=\"cm\"># create_task: fire and manage lifecycle manually</span>\ntask = asyncio.create_task(background_sync())\n<span class=\"cm\"># task runs independently; must await or cancel</span></pre>\n<p>In FastAPI routes, prefer <code>gather</code> for parallel I/O fan-out. Use <code>create_task</code> + <code>BackgroundTasks</code> for true fire-and-forget, but ensure you handle task exceptions.</p>",
+      "tags": [
+        "async",
+        "patterns"
+      ]
+    },
+    {
+      "id": "async-10",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "How do you handle async context managers in FastAPI dependencies?",
+      "answerHtml": "<pre><span class=\"cm\"># Generator dependency — clean up after response</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">get_db</span>():\n    <span class=\"kw\">async with</span> AsyncSession(engine) <span class=\"kw\">as</span> session:\n        <span class=\"kw\">yield</span> session\n        <span class=\"cm\"># session.__aexit__ called after route finishes</span>\n\n<span class=\"cm\"># Or manually</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">get_redis</span>():\n    client = aioredis.from_url(<span class=\"str\">\"redis://localhost\"</span>)\n    <span class=\"kw\">try</span>:\n        <span class=\"kw\">yield</span> client\n    <span class=\"kw\">finally</span>:\n        <span class=\"kw\">await</span> client.close()</pre>\n<p>For app-level (startup/shutdown) context managers, use lifespan:</p>\n<pre><span class=\"kw\">@asynccontextmanager</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">lifespan</span>(app):\n    <span class=\"kw\">await</span> db.connect()\n    <span class=\"kw\">yield</span>\n    <span class=\"kw\">await</span> db.disconnect()\napp = FastAPI(lifespan=lifespan)</pre>",
+      "tags": [
+        "async",
+        "DI"
+      ]
+    },
+    {
+      "id": "async-11",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "Describe how to implement Server-Sent Events (SSE) vs WebSockets.",
+      "answerHtml": "<p><strong>SSE:</strong> unidirectional (server→client), HTTP-based, auto-reconnect built-in, firewall-friendly, simpler.</p>\n<p><strong>WebSockets:</strong> bidirectional, requires upgrade handshake, more complex, needed when client sends frequent messages.</p>\n<pre><span class=\"cm\"># SSE with FastAPI</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">sse_generator</span>(request: Request):\n    <span class=\"kw\">async for</span> event <span class=\"kw\">in</span> event_source:\n        <span class=\"kw\">if await</span> request.is_disconnected():\n            <span class=\"kw\">break</span>\n        <span class=\"kw\">yield</span> f<span class=\"str\">\"data: {json.dumps(event)}\n\n\"</span>\n\n<span class=\"kw\">return</span> StreamingResponse(sse_generator(request),\n    media_type=<span class=\"str\">\"text/event-stream\"</span>,\n    headers={<span class=\"str\">\"Cache-Control\"</span>: <span class=\"str\">\"no-cache\"</span>})</pre>\n<div class=\"tip-box\">For LLM APIs (like OpenAI streaming), SSE is ideal. For collaborative real-time apps (cursors, chat), WebSockets are necessary.</div>",
+      "tags": [
+        "streaming",
+        "async"
+      ]
+    },
+    {
+      "id": "async-12",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "How do you handle backpressure and rate limiting at the async level in FastAPI?",
+      "answerHtml": "<p>Backpressure is when a slow consumer falls behind a fast producer. Strategies:</p>\n<ul>\n<li><strong>Semaphore limiting:</strong> cap concurrent DB/external calls with <code>asyncio.Semaphore</code></li>\n<li><strong>slowapi:</strong> rate limiting middleware using a token bucket per IP/API key</li>\n<li><strong>Queue-based:</strong> put work into <code>asyncio.Queue</code> and limit worker consumers</li>\n</ul>\n<pre><span class=\"kw\">from</span> slowapi <span class=\"kw\">import</span> Limiter\nlimiter = Limiter(key_func=get_remote_address)\napp.state.limiter = limiter\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/api\"</span>)\n<span class=\"kw\">@limiter</span>.limit(<span class=\"str\">\"100/minute\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">endpoint</span>(request: Request): ...</pre>",
+      "tags": [
+        "async",
+        "performance"
+      ]
+    },
+    {
+      "id": "async-13",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "What happens when an unhandled exception occurs inside an async route handler?",
+      "answerHtml": "<p>FastAPI catches unhandled exceptions in route handlers and returns a 500 Internal Server Error response. The exception is also passed to any registered <code>exception_handler</code>.</p>\n<pre><span class=\"kw\">@app</span>.exception_handler(Exception)\n<span class=\"kw\">async def</span> <span class=\"fn\">global_handler</span>(request, exc):\n    logger.exception(<span class=\"str\">\"Unhandled error\"</span>, exc_info=exc)\n    <span class=\"kw\">return</span> JSONResponse(status_code=500,\n        content={<span class=\"str\">\"detail\"</span>: <span class=\"str\">\"Internal error\"</span>})</pre>\n<p>In <code>async def</code> handlers, exceptions propagate normally through <code>await</code> chains. In background tasks, exceptions are silently swallowed unless you add explicit try/except — always log in background tasks.</p>",
+      "tags": [
+        "async",
+        "error-handling"
+      ]
+    },
+    {
+      "id": "async-14",
+      "section": "async",
+      "sectionLabel": "Async & Concurrency",
+      "question": "How would you integrate a synchronous ORM with FastAPI without degrading performance?",
+      "answerHtml": "<p>Use FastAPI's built-in sync handler support (declare with <code>def</code> not <code>async def</code>) — FastAPI runs it in a threadpool automatically.</p>\n<pre><span class=\"cm\"># Just use def — FastAPI handles the threadpool</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/users/{id}\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">get_user</span>(id: int, db: Session = Depends(get_db)):\n    <span class=\"kw\">return</span> db.query(User).filter(User.id == id).first()</pre>\n<p>Alternatively, use <code>run_in_executor</code> for more control, or migrate to SQLAlchemy 2.0 async. The threadpool approach works well up to moderate load; beyond that, async SQLAlchemy 2.0 with asyncpg eliminates thread overhead entirely.</p>",
+      "tags": [
+        "async",
+        "database"
+      ]
+    },
+    {
+      "id": "security-1",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you implement JWT authentication in FastAPI? Walk through the full flow.",
+      "answerHtml": "<pre><span class=\"kw\">import</span> jwt\nSECRET = <span class=\"str\">\"secret\"</span>; ALGO = <span class=\"str\">\"HS256\"</span>\n\n<span class=\"kw\">def</span> <span class=\"fn\">create_token</span>(user_id: int) -> str:\n    payload = {<span class=\"str\">\"sub\"</span>: str(user_id),\n               <span class=\"str\">\"exp\"</span>: datetime.utcnow() + timedelta(hours=1)}\n    <span class=\"kw\">return</span> jwt.encode(payload, SECRET, algorithm=ALGO)\n\n<span class=\"kw\">async def</span> <span class=\"fn\">get_current_user</span>(token: str = Depends(oauth2_scheme)):\n    <span class=\"kw\">try</span>:\n        payload = jwt.decode(token, SECRET, algorithms=[ALGO])\n        user_id = int(payload[<span class=\"str\">\"sub\"</span>])\n    <span class=\"kw\">except</span> jwt.ExpiredSignatureError:\n        <span class=\"kw\">raise</span> HTTPException(401, <span class=\"str\">\"Token expired\"</span>)\n    <span class=\"kw\">except</span> jwt.InvalidTokenError:\n        <span class=\"kw\">raise</span> HTTPException(401, <span class=\"str\">\"Invalid token\"</span>)\n    <span class=\"kw\">return</span> get_user(user_id)</pre>\n<div class=\"warn-box\">Use RS256 (asymmetric) in production, not HS256 — allows services to verify tokens without sharing the signing key.</div>",
+      "tags": [
+        "jwt",
+        "auth"
+      ]
+    },
+    {
+      "id": "security-2",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you implement RBAC using FastAPI's dependency injection?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> enum <span class=\"kw\">import</span> Enum\n\n<span class=\"kw\">class</span> <span class=\"fn\">Role</span>(str, Enum):\n    admin = <span class=\"str\">\"admin\"</span>\n    user = <span class=\"str\">\"user\"</span>\n\n<span class=\"kw\">def</span> <span class=\"fn\">require_role</span>(*roles: Role):\n    <span class=\"kw\">async def</span> <span class=\"fn\">checker</span>(user = Depends(get_current_user)):\n        <span class=\"kw\">if</span> user.role <span class=\"kw\">not in</span> roles:\n            <span class=\"kw\">raise</span> HTTPException(403, <span class=\"str\">\"Forbidden\"</span>)\n        <span class=\"kw\">return</span> user\n    <span class=\"kw\">return</span> checker\n\n<span class=\"kw\">@app</span>.delete(<span class=\"str\">\"/users/{id}\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">delete_user</span>(\n    id: int,\n    _user = Depends(require_role(Role.admin))\n): ...</pre>\n<div class=\"tip-box\">For attribute-based access control (ABAC), use a policy engine like Casbin or OPA integrated as a FastAPI dependency.</div>",
+      "tags": [
+        "rbac",
+        "auth"
+      ]
+    },
+    {
+      "id": "security-3",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you prevent timing attacks when comparing secrets/tokens?",
+      "answerHtml": "<p>Standard string comparison (<code>==</code>) short-circuits on the first mismatch, leaking timing information to attackers. Use <code>hmac.compare_digest()</code> for constant-time comparison.</p>\n<pre><span class=\"kw\">import</span> hmac, secrets\n\n<span class=\"kw\">def</span> <span class=\"fn\">verify_api_key</span>(provided: str, stored: str) -> bool:\n    <span class=\"kw\">return</span> hmac.compare_digest(\n        provided.encode(), stored.encode()\n    )\n\n<span class=\"cm\"># For password hashing, always use bcrypt/argon2</span>\n<span class=\"kw\">from</span> passlib.context <span class=\"kw\">import</span> CryptContext\npwd = CryptContext(schemes=[<span class=\"str\">\"bcrypt\"</span>], deprecated=<span class=\"str\">\"auto\"</span>)\npwd.verify(plain, hashed)  <span class=\"cm\"># constant-time internally</span></pre>",
+      "tags": [
+        "security",
+        "cryptography"
+      ]
+    },
+    {
+      "id": "security-4",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you handle CORS in FastAPI? What are the security implications of `allow_origins=[\"*\"]`?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi.middleware.cors <span class=\"kw\">import</span> CORSMiddleware\n\napp.add_middleware(CORSMiddleware,\n    allow_origins=[<span class=\"str\">\"https://app.example.com\"</span>],\n    allow_credentials=<span class=\"kw\">True</span>,\n    allow_methods=[<span class=\"str\">\"GET\"</span>, <span class=\"str\">\"POST\"</span>],\n    allow_headers=[<span class=\"str\">\"Authorization\"</span>]\n)</pre>\n<p><strong>Security risk of <code>allow_origins=[\"*\"]</code>:</strong> any website can make credentialed requests to your API from a user's browser. This enables CSRF-like attacks where a malicious site reads your API responses using the user's cookies/tokens.</p>\n<div class=\"warn-box\">You cannot use <code>allow_origins=[\"*\"]</code> AND <code>allow_credentials=True</code> simultaneously — browsers block this. FastAPI will raise a ValueError.</div>",
+      "tags": [
+        "cors",
+        "security"
+      ]
+    },
+    {
+      "id": "security-5",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "What is CSRF and is FastAPI vulnerable to it?",
+      "answerHtml": "<p>CSRF (Cross-Site Request Forgery) tricks a user's browser into sending requests to your API using their existing session. FastAPI APIs using JWT in <code>Authorization</code> headers are NOT vulnerable — browsers don't auto-attach custom headers cross-origin.</p>\n<p>FastAPI IS vulnerable if you use cookie-based sessions. Mitigations:</p>\n<ul>\n<li>Use <code>SameSite=Strict</code> or <code>SameSite=Lax</code> cookie attribute</li>\n<li>Implement double-submit cookie or synchronizer token pattern</li>\n<li>Validate <code>Origin</code>/<code>Referer</code> headers</li>\n</ul>\n<div class=\"tip-box\">Prefer JWT in Authorization headers over cookies for stateless APIs — eliminates CSRF concern entirely.</div>",
+      "tags": [
+        "csrf",
+        "security"
+      ]
+    },
+    {
+      "id": "security-6",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How would you implement refresh token rotation in FastAPI?",
+      "answerHtml": "<p>Refresh token rotation: each use of a refresh token issues a new one and invalidates the old. Detect token reuse (stolen token used after rotation) by invalidating the entire family.</p>\n<pre><span class=\"kw\">@app</span>.post(<span class=\"str\">\"/refresh\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">refresh</span>(refresh_token: str, db = Depends(get_db)):\n    stored = db.get_refresh_token(refresh_token)\n    <span class=\"kw\">if not</span> stored <span class=\"kw\">or</span> stored.used:\n        db.revoke_family(stored.family_id)  <span class=\"cm\"># reuse detected</span>\n        <span class=\"kw\">raise</span> HTTPException(401, <span class=\"str\">\"Refresh token reuse\"</span>)\n    stored.used = <span class=\"kw\">True</span>\n    new_refresh = db.create_refresh_token(family=stored.family_id)\n    new_access = create_access_token(stored.user_id)\n    <span class=\"kw\">return</span> {<span class=\"str\">\"access\"</span>: new_access, <span class=\"str\">\"refresh\"</span>: new_refresh}</pre>",
+      "tags": [
+        "jwt",
+        "security"
+      ]
+    },
+    {
+      "id": "security-7",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "Explain how to use `HTTPSRedirectMiddleware` and `TrustedHostMiddleware`.",
+      "answerHtml": "<pre><span class=\"kw\">from</span> starlette.middleware.httpsredirect <span class=\"kw\">import</span> HTTPSRedirectMiddleware\n<span class=\"kw\">from</span> starlette.middleware.trustedhost <span class=\"kw\">import</span> TrustedHostMiddleware\n\n<span class=\"cm\"># Redirect HTTP → HTTPS (production only)</span>\napp.add_middleware(HTTPSRedirectMiddleware)\n\n<span class=\"cm\"># Prevent Host header injection attacks</span>\napp.add_middleware(TrustedHostMiddleware,\n    allowed_hosts=[<span class=\"str\">\"api.example.com\"</span>, <span class=\"str\">\"*.example.com\"</span>])</pre>\n<p><code>TrustedHostMiddleware</code> is critical — without it, Host header injection can bypass routing logic or forge URLs in emails/redirects. Returns 400 for untrusted hosts.</p>\n<div class=\"warn-box\">Don't use HTTPSRedirectMiddleware behind a TLS-terminating load balancer that sends HTTP to your app — configure HTTPS redirect at the LB level instead.</div>",
+      "tags": [
+        "middleware",
+        "security"
+      ]
+    },
+    {
+      "id": "security-8",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "What security headers should every FastAPI response include?",
+      "answerHtml": "<pre><span class=\"kw\">@app</span>.middleware(<span class=\"str\">\"http\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">security_headers</span>(request, call_next):\n    response = <span class=\"kw\">await</span> call_next(request)\n    response.headers[<span class=\"str\">\"X-Content-Type-Options\"</span>] = <span class=\"str\">\"nosniff\"</span>\n    response.headers[<span class=\"str\">\"X-Frame-Options\"</span>] = <span class=\"str\">\"DENY\"</span>\n    response.headers[<span class=\"str\">\"X-XSS-Protection\"</span>] = <span class=\"str\">\"1; mode=block\"</span>\n    response.headers[<span class=\"str\">\"Strict-Transport-Security\"</span>] = <span class=\"str\">\"max-age=31536000\"</span>\n    response.headers[<span class=\"str\">\"Content-Security-Policy\"</span>] = <span class=\"str\">\"default-src 'self'\"</span>\n    response.headers[<span class=\"str\">\"Referrer-Policy\"</span>] = <span class=\"str\">\"strict-origin-when-cross-origin\"</span>\n    <span class=\"kw\">return</span> response</pre>\n<p>Use the <code>secure</code> library for battle-tested header presets. Also consider <code>Permissions-Policy</code> to disable browser features your API doesn't use.</p>",
+      "tags": [
+        "headers",
+        "security"
+      ]
+    },
+    {
+      "id": "security-9",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you implement API key authentication with per-key rate limiting?",
+      "answerHtml": "<pre><span class=\"kw\">async def</span> <span class=\"fn\">get_api_key</span>(x_api_key: str = Header(...)):\n    key = <span class=\"kw\">await</span> db.get_api_key(x_api_key)\n    <span class=\"kw\">if not</span> key <span class=\"kw\">or not</span> key.active:\n        <span class=\"kw\">raise</span> HTTPException(401, <span class=\"str\">\"Invalid API key\"</span>)\n    <span class=\"cm\"># Per-key rate limit using Redis sliding window</span>\n    count = <span class=\"kw\">await</span> redis.incr(f<span class=\"str\">\"rl:{key.id}:{minute()}\"</span>)\n    <span class=\"kw\">await</span> redis.expire(f<span class=\"str\">\"rl:{key.id}:{minute()}\"</span>, 60)\n    <span class=\"kw\">if</span> count > key.rate_limit:\n        <span class=\"kw\">raise</span> HTTPException(429, <span class=\"str\">\"Rate limit exceeded\"</span>)\n    <span class=\"kw\">return</span> key</pre>\n<div class=\"tip-box\">Store hashed API keys in DB (SHA-256), never plaintext. Only show the key once at creation time.</div>",
+      "tags": [
+        "auth",
+        "rate-limiting"
+      ]
+    },
+    {
+      "id": "security-10",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "Describe a strategy for handling secrets in a FastAPI production deployment.",
+      "answerHtml": "<ul>\n<li><strong>Never hardcode</strong> secrets in source code or Dockerfiles</li>\n<li><strong>Env variables:</strong> use <code>pydantic-settings</code> with <code>BaseSettings</code> to parse and validate from env at startup</li>\n<li><strong>Secret managers:</strong> AWS Secrets Manager, HashiCorp Vault, GCP Secret Manager — fetch at app startup or use sidecar injection</li>\n<li><strong>Kubernetes:</strong> use Secrets (base64, not encrypted by default) + enable etcd encryption at rest + use ExternalSecrets operator</li>\n</ul>\n<pre><span class=\"kw\">from</span> pydantic_settings <span class=\"kw\">import</span> BaseSettings\n\n<span class=\"kw\">class</span> <span class=\"fn\">Settings</span>(BaseSettings):\n    database_url: str\n    jwt_secret: str\n    <span class=\"kw\">class</span> Config:\n        env_file = <span class=\"str\">\".env\"</span>\n\nsettings = Settings()  <span class=\"cm\"># validates all required secrets at startup</span></pre>",
+      "tags": [
+        "secrets",
+        "devops"
+      ]
+    },
+    {
+      "id": "security-11",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you implement mutual TLS (mTLS) for service-to-service calls?",
+      "answerHtml": "<p>mTLS means both the server AND the client present X.509 certificates, enabling mutual authentication without API keys.</p>\n<p>FastAPI itself doesn't handle TLS — that's the ASGI server (Uvicorn) or a reverse proxy (nginx, Envoy) job:</p>\n<pre><span class=\"cm\"># Uvicorn with mTLS</span>\nuvicorn main:app   --ssl-keyfile=./server.key   --ssl-certfile=./server.crt   --ssl-ca-certs=./ca.crt   --ssl-cert-reqs=2  <span class=\"cm\"># CERT_REQUIRED</span></pre>\n<p>In service mesh architectures (Istio, Linkerd), mTLS is handled transparently by the sidecar proxy — your FastAPI app doesn't need to know about it.</p>",
+      "tags": [
+        "tls",
+        "security"
+      ]
+    },
+    {
+      "id": "security-12",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you validate and sanitize user inputs beyond Pydantic validation?",
+      "answerHtml": "<p>Pydantic handles type/format validation. Additional security validation:</p>\n<ul>\n<li><strong>SQL injection:</strong> use parameterized queries — never f-string SQL. ORMs do this by default.</li>\n<li><strong>XSS:</strong> sanitize HTML input with <code>bleach</code> library if you accept/render HTML</li>\n<li><strong>Path traversal:</strong> validate file paths with <code>pathlib.Path().resolve()</code> and check against allowed base dirs</li>\n<li><strong>Size limits:</strong> set <code>max_length</code> on Pydantic fields; configure Starlette's max body size</li>\n<li><strong>Business logic validation:</strong> use Pydantic <code>@model_validator</code> for cross-field rules</li>\n</ul>\n<pre><span class=\"kw\">class</span> <span class=\"fn\">SearchQuery</span>(BaseModel):\n    q: str = Field(min_length=1, max_length=200,\n                   pattern=<span class=\"str\">r\"^[a-zA-Z0-9s-_]+$\"</span>)</pre>",
+      "tags": [
+        "validation",
+        "security"
+      ]
+    },
+    {
+      "id": "security-13",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How do you implement `HTTPBearer` vs `OAuth2PasswordBearer`?",
+      "answerHtml": "<p>Both extract Bearer tokens from the <code>Authorization</code> header, but differ in OpenAPI behavior:</p>\n<ul>\n<li><code>OAuth2PasswordBearer(tokenUrl=\"/token\")</code>: adds the OAuth2 flow to OpenAPI with a \"Authorize\" button in Swagger UI that POST to <code>/token</code></li>\n<li><code>HTTPBearer()</code>: simply validates the <code>Authorization: Bearer ...</code> header format; no special Swagger UI integration</li>\n</ul>\n<pre><span class=\"cm\"># Use OAuth2PasswordBearer for full OAuth2 UX</span>\noauth2 = OAuth2PasswordBearer(tokenUrl=<span class=\"str\">\"/auth/token\"</span>)\n\n<span class=\"cm\"># Use HTTPBearer for simple token auth without OAuth2 semantics</span>\nbearer = HTTPBearer()\n<span class=\"kw\">async def</span> <span class=\"fn\">get_token</span>(creds = Depends(bearer)):\n    <span class=\"kw\">return</span> creds.credentials  <span class=\"cm\"># just the token string</span></pre>",
+      "tags": [
+        "auth",
+        "security"
+      ]
+    },
+    {
+      "id": "security-14",
+      "section": "security",
+      "sectionLabel": "Security & Auth",
+      "question": "How would you implement refresh token rotation in FastAPI?",
+      "answerHtml": "<p>Already covered above — the key addition is <strong>token family tracking</strong> to detect stolen refresh token reuse. Store (token_hash, family_id, used, user_id) in a tokens table. On reuse, revoke all tokens in the family and force re-login.</p>",
+      "tags": [
+        "jwt",
+        "security"
+      ]
+    },
+    {
+      "id": "database-1",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you manage SQLAlchemy sessions with FastAPI's dependency injection?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> sqlalchemy.orm <span class=\"kw\">import</span> Session\n<span class=\"kw\">from</span> sqlalchemy <span class=\"kw\">import</span> create_engine\n\nengine = create_engine(DATABASE_URL,\n    pool_size=10, max_overflow=20, pool_pre_ping=<span class=\"kw\">True</span>)\nSessionLocal = sessionmaker(autocommit=<span class=\"kw\">False</span>, bind=engine)\n\n<span class=\"kw\">def</span> <span class=\"fn\">get_db</span>():\n    db = SessionLocal()\n    <span class=\"kw\">try</span>:\n        <span class=\"kw\">yield</span> db\n        db.commit()   <span class=\"cm\"># commit on success</span>\n    <span class=\"kw\">except</span>:\n        db.rollback() <span class=\"cm\"># rollback on any exception</span>\n        <span class=\"kw\">raise</span>\n    <span class=\"kw\">finally</span>:\n        db.close()    <span class=\"cm\"># always release connection</span>\n\n<span class=\"kw\">def</span> <span class=\"fn\">get_user</span>(db: Session = Depends(get_db)):\n    ...</pre>\n<div class=\"tip-box\">One session per request is the standard pattern. Never share sessions across requests or store them globally.</div>",
+      "tags": [
+        "sqlalchemy",
+        "DI"
+      ]
+    },
+    {
+      "id": "database-2",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "Explain the N+1 problem and how to solve it in FastAPI + SQLAlchemy.",
+      "answerHtml": "<p>N+1: fetching 1 list of N items, then issuing N separate queries for related data. Classic example: loading users then their addresses one by one.</p>\n<pre><span class=\"cm\"># N+1 problem</span>\nusers = db.query(User).all()\n<span class=\"kw\">for</span> u <span class=\"kw\">in</span> users:\n    print(u.address.city)  <span class=\"cm\"># SELECT for each user!</span>\n\n<span class=\"cm\"># Fix: eager load with joinedload or selectinload</span>\n<span class=\"kw\">from</span> sqlalchemy.orm <span class=\"kw\">import</span> selectinload\nusers = db.query(User).options(\n    selectinload(User.address)   <span class=\"cm\"># 2 queries total</span>\n).all()</pre>\n<p><code>joinedload</code> uses a JOIN (1 query, may duplicate rows), <code>selectinload</code> uses a secondary SELECT with IN clause (2 queries, cleaner for collections). Use <code>sqlalchemy.event</code> + query counting in tests to catch N+1 regressions.</p>",
+      "tags": [
+        "sqlalchemy",
+        "performance"
+      ]
+    },
+    {
+      "id": "database-3",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you handle database migrations in a FastAPI project using Alembic?",
+      "answerHtml": "<pre><span class=\"cm\"># Initial setup</span>\nalembic init alembic\n<span class=\"cm\"># Set sqlalchemy.url in alembic.ini or env.py</span>\n\n<span class=\"cm\"># Create migration</span>\nalembic revision --autogenerate -m <span class=\"str\">\"add users table\"</span>\n\n<span class=\"cm\"># Run migrations</span>\nalembic upgrade head\n\n<span class=\"cm\"># In production: run on startup or as separate job</span>\n<span class=\"kw\">@asynccontextmanager</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">lifespan</span>(app):\n    <span class=\"kw\">from</span> alembic <span class=\"kw\">import</span> command, config\n    cfg = config.Config(<span class=\"str\">\"alembic.ini\"</span>)\n    command.upgrade(cfg, <span class=\"str\">\"head\"</span>)\n    <span class=\"kw\">yield</span></pre>\n<div class=\"warn-box\">Never run autogenerate in production blindly — always review generated migrations for destructive changes.</div>",
+      "tags": [
+        "alembic",
+        "migrations"
+      ]
+    },
+    {
+      "id": "database-4",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "What are the tradeoffs between SQLAlchemy sync+threadpool vs SQLAlchemy async 2.0?",
+      "answerHtml": "<p><strong>Sync + threadpool (def handlers):</strong></p>\n<ul>\n<li>Simpler code, all sync SQLAlchemy patterns work</li>\n<li>FastAPI automatically runs in thread pool</li>\n<li>Thread overhead at high concurrency (default 40 threads)</li>\n</ul>\n<p><strong>SQLAlchemy 2.0 async:</strong></p>\n<ul>\n<li>True async I/O, no thread overhead</li>\n<li>Requires <code>AsyncSession</code>, <code>AsyncEngine</code>, async-compatible driver (asyncpg, aiomysql)</li>\n<li>More complex code — lazy loading is disabled, must use <code>await session.refresh(obj)</code></li>\n</ul>\n<p>At < 1000 concurrent requests, both perform similarly. Beyond that, async wins significantly. Migrate when profiling shows thread pool saturation.</p>",
+      "tags": [
+        "sqlalchemy",
+        "async"
+      ]
+    },
+    {
+      "id": "database-5",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you implement multi-tenancy in a FastAPI application at the database level?",
+      "answerHtml": "<p><strong>Three strategies:</strong></p>\n<ul>\n<li><strong>Row-level (shared schema):</strong> add <code>tenant_id</code> to every table + query filtering. Fast, but risk of data leakage if filter is missed. Use SQLAlchemy events or Row-Level Security in PostgreSQL.</li>\n<li><strong>Schema-per-tenant:</strong> separate PostgreSQL schemas per tenant. Decent isolation, complex migrations.</li>\n<li><strong>Database-per-tenant:</strong> best isolation, highest cost and operational overhead.</li>\n</ul>\n<pre><span class=\"cm\"># Row-level: inject tenant_id from JWT into all queries</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">get_scoped_db</span>(tenant = Depends(get_tenant)):\n    <span class=\"kw\">yield</span> db.with_filter(tenant_id=tenant.id)</pre>\n<div class=\"tip-box\">PostgreSQL Row-Level Security (RLS) enforces tenant isolation at DB level, preventing app-layer filter bypass bugs.</div>",
+      "tags": [
+        "architecture",
+        "database"
+      ]
+    },
+    {
+      "id": "database-6",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "Describe connection pool configuration for high-throughput FastAPI APIs.",
+      "answerHtml": "<pre>engine = create_async_engine(\n    DATABASE_URL,\n    pool_size=20,        <span class=\"cm\"># base connections kept open</span>\n    max_overflow=10,     <span class=\"cm\"># extra connections allowed under load</span>\n    pool_timeout=30,     <span class=\"cm\"># wait time for available connection</span>\n    pool_recycle=1800,   <span class=\"cm\"># recycle after 30min (avoids stale conn)</span>\n    pool_pre_ping=<span class=\"kw\">True</span>  <span class=\"cm\"># test conn before use</span>\n)</pre>\n<p><strong>Sizing formula:</strong> <code>pool_size = (DB max connections) / (num workers)</code>. With 4 workers and PostgreSQL max_connections=100: pool_size=20, max_overflow=5. Always leave headroom for admin connections.</p>",
+      "tags": [
+        "database",
+        "performance"
+      ]
+    },
+    {
+      "id": "database-7",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you implement optimistic locking in SQLAlchemy for concurrent updates?",
+      "answerHtml": "<pre><span class=\"kw\">class</span> <span class=\"fn\">Item</span>(Base):\n    id = Column(Integer, primary_key=<span class=\"kw\">True</span>)\n    value = Column(Integer)\n    version = Column(Integer, default=0)\n    __mapper_args__ = {\n        <span class=\"str\">\"version_id_col\"</span>: version,  <span class=\"cm\"># SQLAlchemy built-in</span>\n        <span class=\"str\">\"version_id_generator\"</span>: <span class=\"kw\">False</span>\n    }\n\n<span class=\"cm\"># SQLAlchemy raises StaleDataError if version mismatch</span>\n<span class=\"kw\">try</span>:\n    item.value += 1\n    db.commit()\n<span class=\"kw\">except</span> StaleDataError:\n    db.rollback()\n    <span class=\"kw\">raise</span> HTTPException(409, <span class=\"str\">\"Conflict: item was modified\"</span>)</pre>\n<p>Use for high-contention resources. For low-contention, pessimistic locking (<code>SELECT FOR UPDATE</code>) is simpler.</p>",
+      "tags": [
+        "concurrency",
+        "database"
+      ]
+    },
+    {
+      "id": "database-8",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How would you integrate Redis with FastAPI for caching?",
+      "answerHtml": "<pre><span class=\"kw\">import</span> redis.asyncio <span class=\"kw\">as</span> aioredis\n<span class=\"kw\">import</span> json, functools\n\n<span class=\"kw\">@asynccontextmanager</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">lifespan</span>(app):\n    app.state.redis = aioredis.from_url(<span class=\"str\">\"redis://localhost\"</span>)\n    <span class=\"kw\">yield</span>\n    <span class=\"kw\">await</span> app.state.redis.close()\n\n<span class=\"kw\">async def</span> <span class=\"fn\">get_user_cached</span>(user_id: int, redis = Depends(get_redis)):\n    cached = <span class=\"kw\">await</span> redis.get(f<span class=\"str\">\"user:{user_id}\"</span>)\n    <span class=\"kw\">if</span> cached:\n        <span class=\"kw\">return</span> json.loads(cached)\n    user = <span class=\"kw\">await</span> db.get_user(user_id)\n    <span class=\"kw\">await</span> redis.setex(f<span class=\"str\">\"user:{user_id}\"</span>, 300, json.dumps(user))\n    <span class=\"kw\">return</span> user</pre>\n<p>Cache invalidation: use event-driven invalidation (invalidate on write) over TTL-only for consistency-sensitive data.</p>",
+      "tags": [
+        "redis",
+        "caching"
+      ]
+    },
+    {
+      "id": "database-9",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you implement database-level pagination efficiently (cursor vs offset)?",
+      "answerHtml": "<p><strong>Offset pagination:</strong> simple but slow for large offsets — DB must scan all skipped rows.</p>\n<p><strong>Cursor pagination:</strong> uses a stable sort key (e.g., <code>id</code> or <code>created_at</code>) to encode position. O(log n) regardless of page depth.</p>\n<pre><span class=\"cm\"># Cursor-based</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/items\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">list_items</span>(cursor: int | <span class=\"kw\">None</span> = None, limit: int = 20):\n    q = db.query(Item).order_by(Item.id)\n    <span class=\"kw\">if</span> cursor:\n        q = q.filter(Item.id > cursor)\n    items = q.limit(limit + 1).all()\n    next_cursor = items[-1].id <span class=\"kw\">if</span> len(items) > limit <span class=\"kw\">else None</span>\n    <span class=\"kw\">return</span> {<span class=\"str\">\"items\"</span>: items[:limit], <span class=\"str\">\"next_cursor\"</span>: next_cursor}</pre>",
+      "tags": [
+        "pagination",
+        "performance"
+      ]
+    },
+    {
+      "id": "database-10",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you implement the repository pattern in FastAPI with SQLAlchemy?",
+      "answerHtml": "<pre><span class=\"kw\">class</span> <span class=\"fn\">UserRepository</span>:\n    <span class=\"kw\">def</span> <span class=\"fn\">__init__</span>(self, db: AsyncSession):\n        self.db = db\n\n    <span class=\"kw\">async def</span> <span class=\"fn\">get</span>(self, user_id: int) -> User | <span class=\"kw\">None</span>:\n        <span class=\"kw\">return await</span> self.db.get(User, user_id)\n\n    <span class=\"kw\">async def</span> <span class=\"fn\">create</span>(self, data: UserCreate) -> User:\n        user = User(**data.model_dump())\n        self.db.add(user)\n        <span class=\"kw\">await</span> self.db.flush()\n        <span class=\"kw\">return</span> user\n\n<span class=\"kw\">def</span> <span class=\"fn\">get_user_repo</span>(db = Depends(get_db)):\n    <span class=\"kw\">return</span> UserRepository(db)\n\n<span class=\"kw\">async def</span> <span class=\"fn\">endpoint</span>(repo = Depends(get_user_repo)): ...</pre>\n<div class=\"tip-box\">The repository pattern makes unit testing trivial — mock the repo interface without needing a real DB.</div>",
+      "tags": [
+        "patterns",
+        "database"
+      ]
+    },
+    {
+      "id": "database-11",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you implement a read replica pattern in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">class</span> <span class=\"fn\">DBEngines</span>:\n    write = create_engine(WRITE_DB_URL)\n    read  = create_engine(READ_REPLICA_URL)\n\n<span class=\"kw\">def</span> <span class=\"fn\">get_write_db</span>():\n    db = Session(DBEngines.write)\n    <span class=\"kw\">try</span>: <span class=\"kw\">yield</span> db\n    <span class=\"kw\">finally</span>: db.close()\n\n<span class=\"kw\">def</span> <span class=\"fn\">get_read_db</span>():\n    db = Session(DBEngines.read)\n    <span class=\"kw\">try</span>: <span class=\"kw\">yield</span> db\n    <span class=\"kw\">finally</span>: db.close()\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/users\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">list_users</span>(db = Depends(get_read_db)): ...\n\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/users\"</span>)\n<span class=\"kw\">def</span> <span class=\"fn\">create_user</span>(db = Depends(get_write_db)): ...</pre>\n<p>For automatic routing, use SQLAlchemy's <code>Shard</code> or a proxy like PgBouncer / RDS Proxy.</p>",
+      "tags": [
+        "scaling",
+        "database"
+      ]
+    },
+    {
+      "id": "database-12",
+      "section": "database",
+      "sectionLabel": "Database & ORM",
+      "question": "How do you handle database transactions spanning multiple operations?",
+      "answerHtml": "<pre><span class=\"kw\">async def</span> <span class=\"fn\">transfer_funds</span>(\n    from_id: int, to_id: int, amount: float,\n    db: AsyncSession = Depends(get_db)\n):\n    <span class=\"kw\">async with</span> db.begin():  <span class=\"cm\"># explicit transaction</span>\n        sender = <span class=\"kw\">await</span> db.get(Account, from_id, with_for_update=<span class=\"kw\">True</span>)\n        receiver = <span class=\"kw\">await</span> db.get(Account, to_id, with_for_update=<span class=\"kw\">True</span>)\n        <span class=\"kw\">if</span> sender.balance < amount:\n            <span class=\"kw\">raise</span> HTTPException(400, <span class=\"str\">\"Insufficient funds\"</span>)\n        sender.balance -= amount\n        receiver.balance += amount\n        <span class=\"cm\"># auto-commits on exit, rolls back on exception</span></pre>\n<p>The <code>get_db</code> generator with <code>yield</code> + try/finally handles the outer transaction for simple cases. Use explicit <code>begin()</code> for nested transactions or savepoints.</p>",
+      "tags": [
+        "transactions",
+        "database"
+      ]
+    },
+    {
+      "id": "performance-1",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you benchmark a FastAPI application?",
+      "answerHtml": "<p>Tools and metrics:</p>\n<ul>\n<li><strong>wrk / wrk2:</strong> HTTP load testing, measures RPS and latency percentiles</li>\n<li><strong>locust:</strong> Python-native, scenario-based, real-time dashboard</li>\n<li><strong>k6:</strong> JS-based, great CI integration, checks/thresholds</li>\n<li><strong>py-spy:</strong> sampling profiler — flame graphs showing where CPU time is spent</li>\n<li><strong>memray:</strong> memory profiler for Python</li>\n</ul>\n<pre>wrk -t 4 -c 100 -d 30s http://localhost:8000/api/users\n<span class=\"cm\"># Key metrics: p99 latency, RPS, error rate, connection errors</span></pre>\n<p>Profile with py-spy before optimizing — never guess where the bottleneck is. Common bottlenecks: serialization (large Pydantic models), DB queries (N+1), missing indexes.</p>",
+      "tags": [
+        "benchmarking",
+        "performance"
+      ]
+    },
+    {
+      "id": "performance-2",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "What are the performance implications of Pydantic v1 vs v2?",
+      "answerHtml": "<p>Pydantic v2 rewrites the core validation engine in Rust (<code>pydantic-core</code>). Benchmarks show 5–50x speedup for validation and serialization vs v1.</p>\n<p><strong>Key v2 changes:</strong></p>\n<ul>\n<li><code>model.dict()</code> → <code>model.model_dump()</code></li>\n<li><code>@validator</code> → <code>@field_validator</code>, <code>@root_validator</code> → <code>@model_validator</code></li>\n<li>Strict mode available per-field: <code>Field(strict=True)</code></li>\n<li>Custom serializers: <code>@field_serializer</code></li>\n</ul>\n<p>FastAPI 0.100+ uses Pydantic v2 by default. V1 compat mode exists but loses the performance benefits.</p>\n<div class=\"tip-box\">For hot paths with simple models, consider using <code>TypeAdapter</code> directly instead of a full model class for lower overhead.</div>",
+      "tags": [
+        "pydantic",
+        "performance"
+      ]
+    },
+    {
+      "id": "performance-3",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you implement response caching in FastAPI with HTTP cache headers?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> Response\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/products/{id}\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">get_product</span>(id: int, response: Response):\n    response.headers[<span class=\"str\">\"Cache-Control\"</span>] = <span class=\"str\">\"public, max-age=300\"</span>\n    response.headers[<span class=\"str\">\"ETag\"</span>] = compute_etag(id)\n    <span class=\"kw\">return</span> product\n\n<span class=\"cm\"># Conditional GET support</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/products/{id}\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">get_product</span>(id: int, if_none_match: str | <span class=\"kw\">None</span> = Header(<span class=\"kw\">None</span>)):\n    etag = compute_etag(id)\n    <span class=\"kw\">if</span> if_none_match == etag:\n        <span class=\"kw\">return</span> Response(status_code=304)\n    ...</pre>\n<p>For server-side caching, combine with Redis (cache the serialized JSON bytes — avoid re-serializing Pydantic on every request).</p>",
+      "tags": [
+        "caching",
+        "performance"
+      ]
+    },
+    {
+      "id": "performance-4",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "Explain Gunicorn + Uvicorn worker model for production deployment.",
+      "answerHtml": "<p>Uvicorn alone: single process, single event loop. Gunicorn manages multiple Uvicorn worker processes, enabling multi-core utilization.</p>\n<pre>gunicorn main:app   -w 4                                <span class=\"cm\"># workers = 2 * cores + 1</span>\n  -k uvicorn.workers.UvicornWorker   --bind 0.0.0.0:8000   --timeout 120   --graceful-timeout 30   --keep-alive 5</pre>\n<p><strong>Worker count rule of thumb:</strong> <code>2 * CPU cores + 1</code> for I/O-bound apps. For CPU-bound, match core count exactly. In Kubernetes, use 1-2 workers per container and scale pods instead — simpler memory management.</p>\n<div class=\"tip-box\">In K8s, single-worker containers + HPA scaling is preferred over multi-worker containers. Simpler to reason about resource limits and health checks.</div>",
+      "tags": [
+        "deployment",
+        "scaling"
+      ]
+    },
+    {
+      "id": "performance-5",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "Describe a strategy for handling CPU-bound tasks in FastAPI.",
+      "answerHtml": "<p>The event loop and thread pools can't parallelize CPU work — Python's GIL prevents true multi-threading. Options:</p>\n<ul>\n<li><strong>ProcessPoolExecutor:</strong> run CPU work in separate processes</li>\n<li><strong>Celery workers:</strong> dedicated workers for heavy jobs, result backend for polling</li>\n<li><strong>ARQ:</strong> async-native Redis queue, lighter than Celery</li>\n</ul>\n<pre><span class=\"kw\">from</span> concurrent.futures <span class=\"kw\">import</span> ProcessPoolExecutor\nexecutor = ProcessPoolExecutor(max_workers=4)\n\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/analyze\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">analyze_image</span>(file: UploadFile):\n    data = <span class=\"kw\">await</span> file.read()\n    loop = asyncio.get_event_loop()\n    result = <span class=\"kw\">await</span> loop.run_in_executor(executor, cpu_analyze, data)\n    <span class=\"kw\">return</span> result</pre>",
+      "tags": [
+        "cpu",
+        "async"
+      ]
+    },
+    {
+      "id": "performance-6",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "What are the overhead costs of middleware in FastAPI?",
+      "answerHtml": "<p>Every middleware wraps every request. Costs add up in high-RPS scenarios. Audit middleware by:</p>\n<ul>\n<li>Profiling with py-spy to see % time in middleware vs handler</li>\n<li>Measuring p99 latency with vs without middleware stack</li>\n</ul>\n<p><strong>Common expensive middleware:</strong></p>\n<ul>\n<li>CORS (header inspection/injection — low cost)</li>\n<li>Request body logging (reads + buffers entire body — high cost)</li>\n<li>Synchronous middleware in async chain (causes thread pool use)</li>\n</ul>\n<pre><span class=\"cm\"># Avoid: sync middleware blocks event loop</span>\n<span class=\"kw\">class</span> <span class=\"fn\">SyncMiddleware</span>(BaseHTTPMiddleware):\n    <span class=\"kw\">def</span> <span class=\"fn\">dispatch</span>(self, request, call_next):  <span class=\"cm\"># should be async def</span>\n        ...</pre>",
+      "tags": [
+        "middleware",
+        "performance"
+      ]
+    },
+    {
+      "id": "performance-7",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you implement graceful shutdown in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">@asynccontextmanager</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">lifespan</span>(app: FastAPI):\n    <span class=\"cm\"># Startup</span>\n    <span class=\"kw\">await</span> db_pool.connect()\n    <span class=\"kw\">await</span> redis.connect()\n    <span class=\"kw\">yield</span>\n    <span class=\"cm\"># Shutdown (graceful)</span>\n    <span class=\"kw\">await</span> db_pool.disconnect()\n    <span class=\"kw\">await</span> redis.close()\n\napp = FastAPI(lifespan=lifespan)</pre>\n<p>When Kubernetes sends SIGTERM, Uvicorn stops accepting new connections and finishes in-flight requests (controlled by <code>--timeout-graceful-shutdown</code>). Set K8s <code>terminationGracePeriodSeconds</code> &gt; Uvicorn's graceful timeout to avoid SIGKILL mid-request.</p>",
+      "tags": [
+        "deployment",
+        "reliability"
+      ]
+    },
+    {
+      "id": "performance-8",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you implement circuit breakers in FastAPI for resilience?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> circuitbreaker <span class=\"kw\">import</span> circuit\n\n<span class=\"kw\">@circuit</span>(failure_threshold=5, recovery_timeout=30)\n<span class=\"kw\">async def</span> <span class=\"fn\">call_payment_service</span>(data: dict):\n    <span class=\"kw\">async with</span> httpx.AsyncClient() <span class=\"kw\">as</span> client:\n        <span class=\"kw\">return await</span> client.post(<span class=\"str\">\"https://payments/charge\"</span>, json=data)\n\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/checkout\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">checkout</span>(order: Order):\n    <span class=\"kw\">try</span>:\n        <span class=\"kw\">return await</span> call_payment_service(order.dict())\n    <span class=\"kw\">except</span> CircuitBreakerError:\n        <span class=\"kw\">raise</span> HTTPException(503, <span class=\"str\">\"Payment service unavailable\"</span>)</pre>\n<p>States: Closed (normal) → Open (failing, reject fast) → Half-Open (testing recovery). Use with exponential backoff for retries.</p>",
+      "tags": [
+        "resilience",
+        "patterns"
+      ]
+    },
+    {
+      "id": "performance-9",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you use `response_model_exclude_unset` and `response_model_exclude_none`?",
+      "answerHtml": "<pre><span class=\"kw\">class</span> <span class=\"fn\">UserProfile</span>(BaseModel):\n    name: str\n    email: str\n    bio: str | <span class=\"kw\">None</span> = <span class=\"kw\">None</span>\n    avatar_url: str | <span class=\"kw\">None</span> = <span class=\"kw\">None</span>\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/profile\"</span>,\n    response_model=UserProfile,\n    response_model_exclude_none=<span class=\"kw\">True</span>    <span class=\"cm\"># drops null fields</span>\n)\n<span class=\"kw\">async def</span> <span class=\"fn\">profile</span>(): ...</pre>\n<p><code>exclude_unset</code>: only include fields explicitly set (useful for PATCH semantics — don't send unchanged defaults). <code>exclude_none</code>: strip null fields from JSON — reduces payload size for sparse objects. Can combine both.</p>",
+      "tags": [
+        "response",
+        "performance"
+      ]
+    },
+    {
+      "id": "performance-10",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How would you scale a FastAPI service horizontally? What state issues arise?",
+      "answerHtml": "<p>Horizontal scaling = running multiple instances behind a load balancer. FastAPI apps should be stateless to scale cleanly.</p>\n<p><strong>State issues to address:</strong></p>\n<ul>\n<li><strong>Sessions:</strong> use Redis-backed sessions, not in-memory</li>\n<li><strong>WebSocket connections:</strong> per-process; use Redis Pub/Sub for broadcasting across instances</li>\n<li><strong>Background tasks:</strong> use a distributed queue (Celery/ARQ), not BackgroundTasks</li>\n<li><strong>Rate limiting:</strong> use Redis sliding window, not in-process counter</li>\n<li><strong>File uploads:</strong> store in S3/GCS, not local filesystem</li>\n</ul>\n<div class=\"tip-box\">12-Factor App principle: store all state external to the process. If you can kill and restart any instance without data loss, you're stateless.</div>",
+      "tags": [
+        "scaling",
+        "architecture"
+      ]
+    },
+    {
+      "id": "performance-11",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you profile memory usage in a FastAPI application?",
+      "answerHtml": "<pre><span class=\"cm\"># memray — best async-aware Python memory profiler</span>\npip install memray\nmemray run -o output.bin uvicorn main:app\nmemray flamegraph output.bin\n\n<span class=\"cm\"># In-process tracking with tracemalloc</span>\n<span class=\"kw\">import</span> tracemalloc\ntracemalloc.start()\n<span class=\"cm\"># ... run requests</span>\nsnapshot = tracemalloc.take_snapshot()\ntop = snapshot.statistics(<span class=\"str\">'lineno\"</span>)[:10]</pre>\n<p>Common memory issues: large Pydantic model instances not released, connection pool leaks, circular references preventing GC, unbounded caches. Use <code>objgraph</code> to visualize reference cycles.</p>",
+      "tags": [
+        "memory",
+        "performance"
+      ]
+    },
+    {
+      "id": "performance-12",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you implement request deduplication in a high-throughput FastAPI API?",
+      "answerHtml": "<p>Use idempotency keys — client sends a unique key per logical request; server caches results by key.</p>\n<pre><span class=\"kw\">@app</span>.post(<span class=\"str\">\"/payments\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">create_payment</span>(\n    payment: PaymentRequest,\n    idempotency_key: str = Header(...),\n    redis = Depends(get_redis)\n):\n    cached = <span class=\"kw\">await</span> redis.get(f<span class=\"str\">\"idem:{idempotency_key}\"</span>)\n    <span class=\"kw\">if</span> cached:\n        <span class=\"kw\">return</span> json.loads(cached)  <span class=\"cm\"># replay cached result</span>\n    \n    result = <span class=\"kw\">await</span> process_payment(payment)\n    <span class=\"kw\">await</span> redis.setex(f<span class=\"str\">\"idem:{idempotency_key}\"</span>, 86400,\n                      json.dumps(result))\n    <span class=\"kw\">return</span> result</pre>\n<div class=\"tip-box\">Use SETNX (set if not exists) + TTL for atomic idempotency key reservation to handle concurrent duplicate requests.</div>",
+      "tags": [
+        "performance",
+        "patterns"
+      ]
+    },
+    {
+      "id": "performance-13",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "What is lazy loading vs eager loading and how does it affect API latency?",
+      "answerHtml": "<p><strong>Lazy loading:</strong> related data loaded only when accessed. Results in N+1 queries if you access related data in a loop. SQLAlchemy does this by default for relationships.</p>\n<p><strong>Eager loading:</strong> related data fetched upfront in 1-2 queries. Higher single-query cost but predictable latency.</p>\n<p>For API endpoints: always use eager loading when you know you'll access relationships. Lazy loading is appropriate for CLI scripts or admin tools where you may conditionally access data.</p>\n<div class=\"warn-box\">SQLAlchemy async mode disables lazy loading entirely — you must use selectinload/joinedload explicitly. This is actually a feature — forces you to be deliberate about data fetching.</div>",
+      "tags": [
+        "performance",
+        "database"
+      ]
+    },
+    {
+      "id": "performance-14",
+      "section": "performance",
+      "sectionLabel": "Performance & Scaling",
+      "question": "How do you benchmark and compare Pydantic model performance?",
+      "answerHtml": "<pre><span class=\"kw\">import</span> timeit, pydantic\n\n<span class=\"kw\">class</span> <span class=\"fn\">User</span>(pydantic.BaseModel):\n    name: str; age: int; email: str\n\ndata = {<span class=\"str\">\"name\"</span>: <span class=\"str\">\"Alice\"</span>, <span class=\"str\">\"age\"</span>: 30, <span class=\"str\">\"email\"</span>: <span class=\"str\">\"a@b.com\"</span>}\n\n<span class=\"cm\"># Validation benchmark</span>\nt = timeit.timeit(<span class=\"kw\">lambda</span>: User(**data), number=100_000)\nprint(f<span class=\"str\">\"{t:.3f}s for 100k validations\"</span>)\n\n<span class=\"cm\"># TypeAdapter for repeated single-type validation</span>\nadapter = pydantic.TypeAdapter(User)\nadapter.validate_python(data)  <span class=\"cm\"># ~2x faster than model</span></pre>\n<p>For hot paths, consider <code>model_config = ConfigDict(frozen=True)</code> for hashable models, or <code>TypeAdapter</code> for repeated validation of the same type without model instantiation overhead.</p>",
+      "tags": [
+        "pydantic",
+        "benchmarking"
+      ]
+    },
+    {
+      "id": "testing-1",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you use `TestClient` in FastAPI and what are its limitations?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi.testclient <span class=\"kw\">import</span> TestClient\n\nclient = TestClient(app)\n\n<span class=\"kw\">def</span> <span class=\"fn\">test_get_user</span>():\n    response = client.get(<span class=\"str\">\"/users/1\"</span>)\n    assert response.status_code == 200\n    assert response.json()[<span class=\"str\">\"id\"</span>] == 1</pre>\n<p><strong>Limitations of TestClient:</strong></p>\n<ul>\n<li>Uses <code>requests</code> synchronously — doesn't test real async behavior</li>\n<li>Runs the entire app in-process — not true integration testing</li>\n<li>WebSocket testing is limited</li>\n</ul>\n<p>For async testing, use <code>httpx.AsyncClient</code> with <code>ASGITransport</code>:</p>\n<pre><span class=\"kw\">async with</span> AsyncClient(app=app, base_url=<span class=\"str\">\"http://test\"</span>) <span class=\"kw\">as</span> ac:\n    response = <span class=\"kw\">await</span> ac.get(<span class=\"str\">\"/users/1\"</span>)</pre>",
+      "tags": [
+        "testing",
+        "testclient"
+      ]
+    },
+    {
+      "id": "testing-2",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you override dependencies in FastAPI tests?",
+      "answerHtml": "<pre><span class=\"cm\"># The key: app.dependency_overrides</span>\n<span class=\"kw\">def</span> <span class=\"fn\">override_get_db</span>():\n    db = TestingSessionLocal()\n    <span class=\"kw\">try</span>:\n        <span class=\"kw\">yield</span> db\n    <span class=\"kw\">finally</span>:\n        db.close()\n\n<span class=\"kw\">def</span> <span class=\"fn\">test_create_user</span>():\n    app.dependency_overrides[get_db] = override_get_db\n    response = client.post(<span class=\"str\">\"/users\"</span>, json={...})\n    assert response.status_code == 201\n    app.dependency_overrides.clear()\n\n<span class=\"cm\"># Better: use pytest fixtures</span>\n<span class=\"kw\">@pytest.fixture(autouse=True)</span>\n<span class=\"kw\">def</span> <span class=\"fn\">override_db</span>():\n    app.dependency_overrides[get_db] = override_get_db\n    <span class=\"kw\">yield</span>\n    app.dependency_overrides.clear()</pre>",
+      "tags": [
+        "testing",
+        "DI"
+      ]
+    },
+    {
+      "id": "testing-3",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you test WebSocket endpoints in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> fastapi.testclient <span class=\"kw\">import</span> TestClient\n\n<span class=\"kw\">def</span> <span class=\"fn\">test_websocket</span>():\n    client = TestClient(app)\n    <span class=\"kw\">with</span> client.websocket_connect(<span class=\"str\">\"/ws/123\"</span>) <span class=\"kw\">as</span> ws:\n        ws.send_text(<span class=\"str\">\"hello\"</span>)\n        data = ws.receive_text()\n        assert data == <span class=\"str\">\"Echo: hello\"</span>\n\n<span class=\"cm\"># Test disconnection handling</span>\n<span class=\"kw\">def</span> <span class=\"fn\">test_disconnect</span>():\n    <span class=\"kw\">with</span> client.websocket_connect(<span class=\"str\">\"/ws/1\"</span>) <span class=\"kw\">as</span> ws:\n        ws.close()\n    <span class=\"cm\"># verify cleanup happened</span></pre>",
+      "tags": [
+        "testing",
+        "websockets"
+      ]
+    },
+    {
+      "id": "testing-4",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you write integration tests for FastAPI with a real test database?",
+      "answerHtml": "<pre><span class=\"kw\">@pytest.fixture(scope=\"session\")</span>\n<span class=\"kw\">def</span> <span class=\"fn\">test_db</span>():\n    <span class=\"cm\"># Create test DB (or use SQLite for speed)</span>\n    engine = create_engine(<span class=\"str\">\"postgresql://localhost/test_db\"</span>)\n    Base.metadata.create_all(engine)\n    <span class=\"kw\">yield</span> engine\n    Base.metadata.drop_all(engine)\n\n<span class=\"kw\">@pytest.fixture</span>\n<span class=\"kw\">def</span> <span class=\"fn\">db_session</span>(test_db):\n    <span class=\"kw\">with</span> test_db.begin() <span class=\"kw\">as</span> conn:\n        session = Session(bind=conn)\n        <span class=\"kw\">yield</span> session\n        conn.rollback()  <span class=\"cm\"># rollback after each test = clean state</span>\n\n<span class=\"kw\">@pytest.fixture</span>\n<span class=\"kw\">def</span> <span class=\"fn\">client</span>(db_session):\n    app.dependency_overrides[get_db] = <span class=\"kw\">lambda</span>: db_session\n    <span class=\"kw\">yield</span> TestClient(app)\n    app.dependency_overrides.clear()</pre>\n<div class=\"tip-box\">Wrapping each test in a transaction that rolls back is much faster than recreating tables between tests.</div>",
+      "tags": [
+        "testing",
+        "integration"
+      ]
+    },
+    {
+      "id": "testing-5",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you test async background tasks in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> unittest.mock <span class=\"kw\">import</span> patch, AsyncMock\n\n<span class=\"kw\">def</span> <span class=\"fn\">test_background_email</span>():\n    <span class=\"kw\">with</span> patch(<span class=\"str\">\"app.tasks.send_email\"</span>) <span class=\"kw\">as</span> mock_email:\n        response = client.post(<span class=\"str\">\"/register\"</span>, json={<span class=\"str\">\"email\"</span>: <span class=\"str\">\"x@y.com\"</span>})\n        assert response.status_code == 201\n        <span class=\"cm\"># TestClient runs background tasks synchronously!</span>\n        mock_email.assert_called_once_with(<span class=\"str\">\"x@y.com\"</span>)</pre>\n<p>Key insight: FastAPI's <code>TestClient</code> runs background tasks synchronously by default, making them easy to test. With <code>AsyncClient</code>, you may need to explicitly await tasks or mock them.</p>",
+      "tags": [
+        "testing",
+        "async"
+      ]
+    },
+    {
+      "id": "testing-6",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "What is `pytest-asyncio` and how do you configure it for FastAPI?",
+      "answerHtml": "<pre><span class=\"cm\"># pyproject.toml</span>\n[tool.pytest.ini_options]\nasyncio_mode = <span class=\"str\">\"auto\"</span>  <span class=\"cm\"># mark all async tests automatically</span>\n\n<span class=\"cm\"># test file</span>\n<span class=\"kw\">import pytest</span>\n\n<span class=\"kw\">@pytest.mark.asyncio</span>  <span class=\"cm\"># or auto if asyncio_mode=auto</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">test_async_endpoint</span>():\n    <span class=\"kw\">async with</span> AsyncClient(app=app, base_url=<span class=\"str\">\"http://test\"</span>) <span class=\"kw\">as</span> ac:\n        response = <span class=\"kw\">await</span> ac.get(<span class=\"str\">\"/users\"</span>)\n    assert response.status_code == 200\n\n<span class=\"cm\"># Async fixture</span>\n<span class=\"kw\">@pytest.fixture</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">async_client</span>():\n    <span class=\"kw\">async with</span> AsyncClient(app=app, base_url=<span class=\"str\">\"http://test\"</span>) <span class=\"kw\">as</span> ac:\n        <span class=\"kw\">yield</span> ac</pre>",
+      "tags": [
+        "testing",
+        "async"
+      ]
+    },
+    {
+      "id": "testing-7",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you mock external HTTP calls made inside FastAPI route handlers?",
+      "answerHtml": "<pre><span class=\"kw\">import</span> respx, httpx\n\n<span class=\"kw\">@pytest.mark.asyncio</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">test_external_call</span>():\n    <span class=\"kw\">with</span> respx.mock:\n        respx.get(<span class=\"str\">\"https://api.stripe.com/charges\"</span>).mock(\n            return_value=httpx.Response(200, json={<span class=\"str\">\"id\"</span>: <span class=\"str\">\"ch_123\"</span>})\n        )\n        response = <span class=\"kw\">await</span> async_client.post(<span class=\"str\">\"/checkout\"</span>, json={...})\n        assert response.status_code == 200\n\n<span class=\"cm\"># Alternative: patch the httpx.AsyncClient in your module</span>\n<span class=\"kw\">with</span> patch(<span class=\"str\">\"app.services.httpx.AsyncClient\"</span>) <span class=\"kw\">as</span> MockClient:\n    MockClient.return_value.__aenter__.return_value.post = AsyncMock(...)</pre>",
+      "tags": [
+        "testing",
+        "mocking"
+      ]
+    },
+    {
+      "id": "testing-8",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you load test a FastAPI application?",
+      "answerHtml": "<pre><span class=\"cm\"># k6 load test script</span>\n<span class=\"kw\">import</span> http from <span class=\"str\">'k6/http'</span>;\n\nexport <span class=\"kw\">let</span> options = {\n  stages: [\n    { duration: <span class=\"str\">'30s'</span>, target: 100 },  <span class=\"cm\">// ramp up</span>\n    { duration: <span class=\"str\">'60s'</span>, target: 100 },  <span class=\"cm\">// sustained</span>\n    { duration: <span class=\"str\">'10s'</span>, target: 0 },    <span class=\"cm\">// ramp down</span>\n  ],\n  thresholds: { <span class=\"str\">'http_req_duration'</span>: [<span class=\"str\">'p(99)&lt;500'</span>] }\n};\n\nexport <span class=\"kw\">default</span> <span class=\"kw\">function</span>() {\n  http.get(<span class=\"str\">'http://api/users'</span>);\n}</pre>\n<p>Monitor during load: DB connection pool saturation, CPU, memory, event loop lag (use <code>uvicorn --log-level debug</code> to see slow requests).</p>",
+      "tags": [
+        "testing",
+        "performance"
+      ]
+    },
+    {
+      "id": "testing-9",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "What is your approach to contract testing a FastAPI service?",
+      "answerHtml": "<p>Contract testing ensures your API matches what consumers expect. Tools: Pact, Schemathesis.</p>\n<p><strong>Schemathesis</strong> auto-generates test cases from your OpenAPI spec:</p>\n<pre>schemathesis run http://localhost:8000/openapi.json   --checks all --stateful=links</pre>\n<p><strong>Pact</strong> is consumer-driven — consumers define expected interactions, providers verify against them. Useful in microservices where multiple teams consume your API.</p>\n<div class=\"tip-box\">FastAPI's auto-generated OpenAPI spec makes schema-based contract testing with Schemathesis nearly effortless — it tests edge cases you'd never write manually.</div>",
+      "tags": [
+        "testing",
+        "contracts"
+      ]
+    },
+    {
+      "id": "testing-10",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you test FastAPI middleware in isolation?",
+      "answerHtml": "<pre><span class=\"cm\"># Test middleware by creating a minimal app with only that middleware</span>\n<span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> FastAPI\n<span class=\"kw\">from</span> fastapi.testclient <span class=\"kw\">import</span> TestClient\n\n<span class=\"kw\">def</span> <span class=\"fn\">test_auth_middleware</span>():\n    test_app = FastAPI()\n    test_app.add_middleware(AuthMiddleware)\n\n    <span class=\"kw\">@test_app</span>.get(<span class=\"str\">\"/\"</span>)\n    <span class=\"kw\">async def</span> <span class=\"fn\">dummy</span>(): <span class=\"kw\">return</span> {<span class=\"str\">\"ok\"</span>: <span class=\"kw\">True</span>}\n\n    c = TestClient(test_app, raise_server_exceptions=<span class=\"kw\">False</span>)\n    assert c.get(<span class=\"str\">\"/\"</span>).status_code == 401         <span class=\"cm\"># no token</span>\n    assert c.get(<span class=\"str\">\"/\"</span>, headers={<span class=\"str\">\"Auth\"</span>: <span class=\"str\">\"Bearer valid\"</span>}).status_code == 200</pre>",
+      "tags": [
+        "testing",
+        "middleware"
+      ]
+    },
+    {
+      "id": "testing-11",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "Describe property-based testing for FastAPI with Hypothesis.",
+      "answerHtml": "<pre><span class=\"kw\">from</span> hypothesis <span class=\"kw\">import</span> given, strategies <span class=\"kw\">as</span> st\n<span class=\"kw\">from</span> hypothesis_jsonschema <span class=\"kw\">import</span> from_schema\n\nschema = app.openapi()[<span class=\"str\">\"components\"</span>][<span class=\"str\">\"schemas\"</span>][<span class=\"str\">\"UserCreate\"</span>]\n\n<span class=\"kw\">@given</span>(from_schema(schema))\n<span class=\"kw\">def</span> <span class=\"fn\">test_user_create_never_500</span>(payload):\n    response = client.post(<span class=\"str\">\"/users\"</span>, json=payload)\n    assert response.status_code != 500  <span class=\"cm\"># never crash</span></pre>\n<p>Property-based testing finds edge cases your unit tests miss: empty strings, unicode, negative numbers, max-length values. The invariant to test: valid input → no 500; invalid input → 422 (never 500).</p>",
+      "tags": [
+        "testing",
+        "advanced"
+      ]
+    },
+    {
+      "id": "testing-12",
+      "section": "testing",
+      "sectionLabel": "Testing & Quality",
+      "question": "How do you achieve high test coverage without testing implementation details?",
+      "answerHtml": "<p>Test behaviors through the HTTP interface, not internal functions:</p>\n<ul>\n<li>Test via <code>TestClient</code>/<code>AsyncClient</code> — treat your app as a black box</li>\n<li>Assert on HTTP status codes, response bodies, and side effects (DB state, emails sent)</li>\n<li>Don't mock SQLAlchemy internals — use a real test DB with rollback</li>\n<li>Coverage target: 80%+ meaningful coverage, not 100% line coverage</li>\n</ul>\n<pre><span class=\"cm\"># Good: tests behavior</span>\n<span class=\"kw\">def</span> <span class=\"fn\">test_duplicate_email_returns_409</span>():\n    client.post(<span class=\"str\">\"/users\"</span>, json={<span class=\"str\">\"email\"</span>: <span class=\"str\">\"x@y.com\"</span>})\n    r = client.post(<span class=\"str\">\"/users\"</span>, json={<span class=\"str\">\"email\"</span>: <span class=\"str\">\"x@y.com\"</span>})\n    assert r.status_code == 409</pre>",
+      "tags": [
+        "testing",
+        "coverage"
+      ]
+    },
+    {
+      "id": "architecture-1",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you structure a large FastAPI application?",
+      "answerHtml": "<pre>app/\n├── main.py              <span class=\"cm\"># FastAPI instance, lifespan, routers</span>\n├── core/\n│   ├── config.py        <span class=\"cm\"># Settings (pydantic-settings)</span>\n│   └── security.py      <span class=\"cm\"># JWT, password utils</span>\n├── api/\n│   ├── v1/\n│   │   ├── users.py     <span class=\"cm\"># APIRouter</span>\n│   │   └── orders.py\n│   └── deps.py          <span class=\"cm\"># Shared dependencies</span>\n├── models/              <span class=\"cm\"># SQLAlchemy ORM models</span>\n├── schemas/             <span class=\"cm\"># Pydantic request/response models</span>\n├── repositories/        <span class=\"cm\"># DB access layer</span>\n├── services/            <span class=\"cm\"># Business logic</span>\n└── tests/</pre>\n<div class=\"tip-box\">Keep route handlers thin — they should only validate input, call a service, and return the result. All logic lives in services/repositories.</div>",
+      "tags": [
+        "architecture",
+        "design"
+      ]
+    },
+    {
+      "id": "architecture-2",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "Explain Clean Architecture applied to a FastAPI service.",
+      "answerHtml": "<p>Clean Architecture isolates domain logic from infrastructure concerns (HTTP, DB, external APIs). Dependency rule: inner layers never import outer layers.</p>\n<ul>\n<li><strong>Domain layer:</strong> pure Python — entities, value objects, domain services. No FastAPI or SQLAlchemy imports.</li>\n<li><strong>Application layer:</strong> use cases / services — orchestrates domain objects, defines repository interfaces</li>\n<li><strong>Infrastructure layer:</strong> SQLAlchemy repos, HTTP clients, email senders</li>\n<li><strong>Interface layer:</strong> FastAPI routes — thin adapters that translate HTTP → application layer calls</li>\n</ul>\n<p>FastAPI's DI system is the glue — inject infrastructure implementations into use cases at the route level.</p>",
+      "tags": [
+        "architecture",
+        "clean-code"
+      ]
+    },
+    {
+      "id": "architecture-3",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you design idempotent endpoints in FastAPI?",
+      "answerHtml": "<p>Idempotent: calling the same request N times has the same effect as calling it once.</p>\n<ul>\n<li><strong>GET, HEAD, OPTIONS:</strong> inherently idempotent</li>\n<li><strong>PUT:</strong> design as full replacement — idempotent by definition</li>\n<li><strong>POST:</strong> not idempotent by default — add idempotency key header</li>\n<li><strong>DELETE:</strong> return 404 or 204 on repeat — both acceptable</li>\n</ul>\n<pre><span class=\"kw\">@app</span>.post(<span class=\"str\">\"/payments\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">create_payment</span>(\n    payment: PaymentCreate,\n    idempotency_key: str = Header(..., alias=<span class=\"str\">\"Idempotency-Key\"</span>)\n):\n    <span class=\"cm\"># Check cache → process → cache result</span>\n    ...</pre>\n<div class=\"tip-box\">Stripe's idempotency key pattern is the gold standard. Key TTL should be at least 24 hours.</div>",
+      "tags": [
+        "idempotency",
+        "api-design"
+      ]
+    },
+    {
+      "id": "architecture-4",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you implement CQRS in FastAPI?",
+      "answerHtml": "<p>CQRS separates read (Query) and write (Command) models. Benefits: independently optimize reads/writes, use different DB schemas for each.</p>\n<pre><span class=\"cm\"># Command — write model</span>\n<span class=\"kw\">class</span> <span class=\"fn\">CreateOrderCommand</span>:\n    user_id: int; items: list[OrderItem]\n\n<span class=\"kw\">async def</span> <span class=\"fn\">handle_create_order</span>(cmd: CreateOrderCommand, db):\n    order = Order(**cmd.__dict__)\n    db.add(order); <span class=\"kw\">await</span> db.commit()\n    <span class=\"kw\">await</span> publish_event(OrderCreated(order.id))\n\n<span class=\"cm\"># Query — read model (denormalized, fast)</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">get_order_summary</span>(order_id: int, read_db):\n    <span class=\"kw\">return await</span> read_db.fetchrow(\n        <span class=\"str\">\"SELECT * FROM order_summaries WHERE id=$1\"</span>, order_id\n    )</pre>\n<p>In FastAPI: POST/PUT/DELETE endpoints → command handlers; GET endpoints → query handlers (can use separate read DB/Redis).</p>",
+      "tags": [
+        "cqrs",
+        "patterns"
+      ]
+    },
+    {
+      "id": "architecture-5",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "Describe event-driven architecture with FastAPI as producer/consumer with Kafka.",
+      "answerHtml": "<pre><span class=\"kw\">from</span> aiokafka <span class=\"kw\">import</span> AIOKafkaProducer, AIOKafkaConsumer\n\n<span class=\"cm\"># Producer in FastAPI route</span>\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/orders\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">create_order</span>(order: OrderCreate):\n    result = <span class=\"kw\">await</span> db.insert(order)\n    <span class=\"kw\">await</span> producer.send(\n        <span class=\"str\">\"order.created\"</span>,\n        value=OrderCreatedEvent(id=result.id).json().encode()\n    )\n    <span class=\"kw\">return</span> result\n\n<span class=\"cm\"># Consumer as background task in lifespan</span>\n<span class=\"kw\">@asynccontextmanager</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">lifespan</span>(app):\n    consumer = AIOKafkaConsumer(<span class=\"str\">\"payment.completed\"</span>)\n    <span class=\"kw\">await</span> consumer.start()\n    asyncio.create_task(consume_events(consumer))\n    <span class=\"kw\">yield</span>\n    <span class=\"kw\">await</span> consumer.stop()</pre>",
+      "tags": [
+        "events",
+        "messaging"
+      ]
+    },
+    {
+      "id": "architecture-6",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you implement the outbox pattern in FastAPI + PostgreSQL?",
+      "answerHtml": "<p>The outbox pattern guarantees that DB writes and event publishing are atomic — no lost events if the app crashes between DB commit and Kafka publish.</p>\n<pre><span class=\"cm\"># 1. Write to DB + outbox in same transaction</span>\n<span class=\"kw\">async with</span> db.begin():\n    order = <span class=\"kw\">await</span> db.insert(Order(**data))\n    <span class=\"kw\">await</span> db.insert(OutboxEvent(\n        topic=<span class=\"str\">\"order.created\"</span>,\n        payload=order.json(),\n        processed=<span class=\"kw\">False</span>\n    ))\n\n<span class=\"cm\"># 2. Separate publisher polls outbox</span>\n<span class=\"kw\">async def</span> <span class=\"fn\">outbox_publisher</span>():\n    <span class=\"kw\">while True</span>:\n        events = <span class=\"kw\">await</span> db.get_unprocessed_events(limit=100)\n        <span class=\"kw\">for</span> e <span class=\"kw\">in</span> events:\n            <span class=\"kw\">await</span> kafka.send(e.topic, e.payload)\n            <span class=\"kw\">await</span> db.mark_processed(e.id)\n        <span class=\"kw\">await</span> asyncio.sleep(0.1)</pre>",
+      "tags": [
+        "events",
+        "patterns"
+      ]
+    },
+    {
+      "id": "architecture-7",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "What is your approach to versioning a FastAPI API?",
+      "answerHtml": "<p><strong>URL versioning</strong> (<code>/api/v1/</code>, <code>/api/v2/</code>): most common, explicit, easy to route with nginx, easy for clients to understand.</p>\n<p><strong>Header versioning</strong> (<code>API-Version: 2</code>): cleaner URLs but harder to test/bookmark, requires middleware to route.</p>\n<pre><span class=\"cm\"># URL versioning with routers</span>\nv1_router = APIRouter(prefix=<span class=\"str\">\"/api/v1\"</span>)\nv2_router = APIRouter(prefix=<span class=\"str\">\"/api/v2\"</span>)\n\napp.include_router(v1_router)\napp.include_router(v2_router)</pre>\n<p>Maintain both versions concurrently with shared business logic in services. Deprecate old versions with a sunset header and documented timeline. Never break clients without notice.</p>",
+      "tags": [
+        "versioning",
+        "api-design"
+      ]
+    },
+    {
+      "id": "architecture-8",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you implement health check and readiness endpoints for Kubernetes?",
+      "answerHtml": "<pre><span class=\"kw\">@app</span>.get(<span class=\"str\">\"/health/live\"</span>, include_in_schema=<span class=\"kw\">False</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">liveness</span>():\n    <span class=\"kw\">return</span> {<span class=\"str\">\"status\"</span>: <span class=\"str\">\"alive\"</span>}  <span class=\"cm\"># always 200 if process is up</span>\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/health/ready\"</span>, include_in_schema=<span class=\"kw\">False</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">readiness</span>():\n    checks = {}\n    <span class=\"kw\">try</span>:\n        <span class=\"kw\">await</span> db.execute(<span class=\"str\">\"SELECT 1\"</span>)\n        checks[<span class=\"str\">\"db\"</span>] = <span class=\"str\">\"ok\"</span>\n    <span class=\"kw\">except</span>:\n        checks[<span class=\"str\">\"db\"</span>] = <span class=\"str\">\"error\"</span>\n    healthy = <span class=\"kw\">all</span>(v == <span class=\"str\">\"ok\"</span> <span class=\"kw\">for</span> v <span class=\"kw\">in</span> checks.values())\n    <span class=\"kw\">return</span> JSONResponse(checks, status_code=200 <span class=\"kw\">if</span> healthy <span class=\"kw\">else</span> 503)</pre>\n<p>Liveness = is the process alive? Readiness = is it ready to serve traffic? K8s restarts on liveness failure; removes from LB on readiness failure.</p>",
+      "tags": [
+        "devops",
+        "k8s"
+      ]
+    },
+    {
+      "id": "architecture-9",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you implement distributed tracing across FastAPI microservices?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> opentelemetry.instrumentation.fastapi <span class=\"kw\">import</span> FastAPIInstrumentor\n<span class=\"kw\">from</span> opentelemetry.exporter.otlp.proto.grpc.trace_exporter <span class=\"kw\">import</span> OTLPSpanExporter\n\nFastAPIInstrumentor.instrument_app(app)\n\n<span class=\"cm\"># Custom spans</span>\n<span class=\"kw\">from</span> opentelemetry <span class=\"kw\">import</span> trace\ntracer = trace.get_tracer(__name__)\n\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/orders/{id}\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">get_order</span>(id: int):\n    <span class=\"kw\">with</span> tracer.start_as_current_span(<span class=\"str\">\"fetch-order-details\"</span>) <span class=\"kw\">as</span> span:\n        span.set_attribute(<span class=\"str\">\"order.id\"</span>, id)\n        order = <span class=\"kw\">await</span> db.get(id)\n    <span class=\"kw\">return</span> order</pre>\n<p>Use OpenTelemetry with OTLP export to Jaeger, Grafana Tempo, or Honeycomb. Propagate trace context via <code>traceparent</code> header in inter-service calls.</p>",
+      "tags": [
+        "observability",
+        "tracing"
+      ]
+    },
+    {
+      "id": "architecture-10",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you handle schema evolution in a FastAPI API used by multiple consumers?",
+      "answerHtml": "<p>Key principles: <strong>additive changes are non-breaking</strong>; removals/renames are breaking.</p>\n<ul>\n<li><strong>Add new optional fields</strong> with defaults — safe for existing consumers</li>\n<li><strong>Never remove/rename fields</strong> without versioning</li>\n<li><strong>Use <code>deprecated</code> flag</strong> on old fields/endpoints, keep them for a deprecation period</li>\n<li><strong>Expand-then-contract:</strong> add new field, migrate consumers, remove old field</li>\n</ul>\n<pre><span class=\"kw\">class</span> <span class=\"fn\">UserV2</span>(BaseModel):\n    id: int\n    email: str\n    full_name: str           <span class=\"cm\"># new field</span>\n    name: str | <span class=\"kw\">None</span> = <span class=\"kw\">None</span> <span class=\"cm\"># kept for compat, deprecated</span></pre>",
+      "tags": [
+        "versioning",
+        "api-design"
+      ]
+    },
+    {
+      "id": "architecture-11",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "Explain the saga pattern for distributed transactions across FastAPI services.",
+      "answerHtml": "<p>A saga is a sequence of local transactions, each publishing events to trigger the next step. On failure, compensating transactions roll back previous steps.</p>\n<p><strong>Choreography-based saga:</strong> services react to events, no central coordinator. Simple but hard to track.</p>\n<p><strong>Orchestration-based saga:</strong> a saga orchestrator (can be a FastAPI service) directs participants.</p>\n<pre><span class=\"cm\"># Order saga steps</span>\n<span class=\"cm\"># 1. Create order → 2. Reserve inventory → 3. Charge payment</span>\n<span class=\"cm\"># On payment failure: compensate inventory → cancel order</span>\n\n<span class=\"kw\">class</span> <span class=\"fn\">OrderSaga</span>:\n    steps = [create_order, reserve_inventory, charge_payment]\n    compensations = [cancel_order, release_inventory, refund_payment]</pre>",
+      "tags": [
+        "saga",
+        "distributed"
+      ]
+    },
+    {
+      "id": "architecture-12",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "What is the BFF (Backend for Frontend) pattern and how would you implement it with FastAPI?",
+      "answerHtml": "<p>BFF: a dedicated backend for each frontend type (mobile, web, admin). Each BFF aggregates/transforms microservice responses optimally for its consumer.</p>\n<pre><span class=\"cm\"># BFF for mobile — single endpoint replaces 3 microservice calls</span>\n<span class=\"kw\">@app</span>.get(<span class=\"str\">\"/mobile/dashboard/{user_id}\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">mobile_dashboard</span>(user_id: int):\n    user, orders, recommendations = <span class=\"kw\">await</span> asyncio.gather(\n        user_service.get(user_id),\n        order_service.recent(user_id, limit=5),\n        rec_service.get(user_id)\n    )\n    <span class=\"kw\">return</span> MobileDashboard(user=user, orders=orders, recs=recs)</pre>\n<p>Each BFF is a FastAPI service — thin aggregation layer with no business logic. Business logic stays in domain microservices.</p>",
+      "tags": [
+        "architecture",
+        "api-design"
+      ]
+    },
+    {
+      "id": "architecture-13",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you implement feature flags in a FastAPI application?",
+      "answerHtml": "<pre><span class=\"kw\">from</span> unleash_client <span class=\"kw\">import</span> UnleashClient  <span class=\"cm\"># or LaunchDarkly SDK</span>\n\nunleash = UnleashClient(url=<span class=\"str\">\"http://unleash:4242/api\"</span>,\n                        app_name=<span class=\"str\">\"my-api\"</span>)\n\n<span class=\"kw\">async def</span> <span class=\"fn\">get_feature_flags</span>(user = Depends(get_current_user)):\n    <span class=\"kw\">return</span> {\n        <span class=\"str\">\"new_checkout\"</span>: unleash.is_enabled(\n            <span class=\"str\">\"new-checkout\"</span>,\n            context={<span class=\"str\">\"userId\"</span>: str(user.id)}\n        )\n    }\n\n<span class=\"kw\">@app</span>.post(<span class=\"str\">\"/checkout\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">checkout</span>(flags = Depends(get_feature_flags)):\n    <span class=\"kw\">if</span> flags[<span class=\"str\">\"new_checkout\"</span>]:\n        <span class=\"kw\">return await</span> new_checkout_handler()\n    <span class=\"kw\">return await</span> legacy_checkout_handler()</pre>\n<div class=\"tip-box\">Use a DI dependency for flags so they can be easily mocked in tests.</div>",
+      "tags": [
+        "feature-flags",
+        "architecture"
+      ]
+    },
+    {
+      "id": "architecture-14",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "What is the strangler fig pattern and how would you use it to migrate from Flask to FastAPI?",
+      "answerHtml": "<p>The strangler fig pattern: incrementally replace a legacy system by routing traffic to the new system for specific routes, while the old system handles the rest. The new system grows until it \"strangles\" the old one.</p>\n<pre><span class=\"cm\"># nginx config: route new endpoints to FastAPI</span>\nlocation /api/v2/ { proxy_pass http://fastapi:8000; }\nlocation /        { proxy_pass http://flask:5000; }\n\n<span class=\"cm\"># Or use a FastAPI ASGI middleware to proxy unknown routes</span>\n<span class=\"kw\">@app</span>.middleware(<span class=\"str\">\"http\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">proxy_to_flask</span>(request, call_next):\n    response = <span class=\"kw\">await</span> call_next(request)\n    <span class=\"kw\">if</span> response.status_code == 404:\n        <span class=\"kw\">return await</span> forward_to_flask(request)\n    <span class=\"kw\">return</span> response</pre>\n<p>Migrate route by route — start with new features, then tackle existing ones. No big-bang rewrite needed.</p>",
+      "tags": [
+        "migration",
+        "patterns"
+      ]
+    },
+    {
+      "id": "architecture-15",
+      "section": "architecture",
+      "sectionLabel": "Architecture & Patterns",
+      "question": "How do you implement request tracing (correlation IDs) in FastAPI?",
+      "answerHtml": "<pre><span class=\"kw\">import</span> uuid\n<span class=\"kw\">from</span> contextvars <span class=\"kw\">import</span> ContextVar\n\nrequest_id_var: ContextVar[str] = ContextVar(<span class=\"str\">\"request_id\"</span>, default=<span class=\"str\">\"\"</span>)\n\n<span class=\"kw\">@app</span>.middleware(<span class=\"str\">\"http\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">correlation_id_middleware</span>(request: Request, call_next):\n    req_id = request.headers.get(<span class=\"str\">\"X-Request-ID\"</span>, str(uuid.uuid4()))\n    request_id_var.set(req_id)\n    response = <span class=\"kw\">await</span> call_next(request)\n    response.headers[<span class=\"str\">\"X-Request-ID\"</span>] = req_id\n    <span class=\"kw\">return</span> response\n\n<span class=\"cm\"># In logging — add to every log line</span>\n<span class=\"kw\">class</span> <span class=\"fn\">RequestIDFilter</span>(logging.Filter):\n    <span class=\"kw\">def</span> <span class=\"fn\">filter</span>(self, record):\n        record.request_id = request_id_var.get()\n        <span class=\"kw\">return True</span></pre>",
+      "tags": [
+        "observability",
+        "tracing"
+      ]
+    }
+  ]
+}
