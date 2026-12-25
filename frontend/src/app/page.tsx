@@ -26,6 +26,15 @@ export default function HomePage() {
       highlights: ['Kill-Shot Top 5', 'Antagonist Probes', 'Practiced tracker'],
       accentClass: 'bg-accent-soft text-accent',
     },
+    {
+      href: '/ai/evals/',
+      title: 'AI Evals 7-Module Course',
+      badge: '7 Modules · Arize Phoenix Labs',
+      description:
+        'Hands-on workbook grounded in the Beefcake Fitness support bot covering error analysis, rubrics, Cohen’s kappa, retrieval & tool evals, aligned LLM judges, multi-agent tracing, and CI gates.',
+      highlights: ['Companion repo code', 'Module AI coach', 'Local progress'],
+      accentClass: 'bg-warn-soft text-warn',
+    },
   ];
 
   const externalLinks = [
@@ -57,7 +66,7 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
+      <section className="grid gap-6 md:grid-cols-3">
         {resources.map((item) => (
           <Link
             key={item.href}

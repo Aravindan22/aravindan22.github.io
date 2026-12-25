@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: '/', label: 'Hub' },
   { href: '/fastapi/', label: 'FastAPI Q&A' },
   { href: '/interview-questions/', label: 'Interview Bank' },
+  { href: '/ai/evals/', label: 'AI Evals' },
 ];
 
 export function Navbar() {
